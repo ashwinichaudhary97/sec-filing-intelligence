@@ -1,0 +1,39 @@
+# Python-generated files
+__pycache__/
+*.py[cod]
+build/
+dist/
+wheels/
+*.egg-info/
+
+# Virtual environments
+.venv/
+
+# Tool caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Generated data
+data/raw/
+data/processed/
+
+# Model artifacts
+models/
+
+# Notebook checkpoints
+.ipynb_checkpoints/
+
+# Runtime logs
+*.log
+
+# Operating system files
+Thumbs.db
+.DS_Store
