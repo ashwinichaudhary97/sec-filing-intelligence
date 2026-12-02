@@ -1,9 +1,8 @@
 # SEC Filing Intelligence
 
-A financial research assistant using retrieval-augmented
-generation (RAG) on SEC 10-K filings.
+A financial RAG project focused on SEC 10-K filings.
 
-## Project Scope
+## Planned Scope
 
 - 60 SEC 10-K filings
 - 20 companies across 5 sector groups
@@ -14,17 +13,16 @@ generation (RAG) on SEC 10-K filings.
 
 ## Project Status
 
-Under active development.
+The development environment was configured using Python 3.11
+and uv. The repository was initialized and pushed to GitHub.
 
-## Development Approach
+Ruff, pytest and GitHub Actions were configured.
+Local checks and the first CI run passed.
 
-- Correctness and simplicity first
-- Library-first implementation
-- Reproducible experiments
-- Evidence-based model selection
-- Independent held-out evaluation
+## Future Work
 
-## Target Deployment
+The system will use SEC2MD for filing processing and will
+evaluate retrieval methods using a held-out benchmark.
 
-Hugging Face ZeroGPU, Gradio and Qdrant Cloud.
-Deployment remains subject to compatibility and eligibility checks.
+Deployment will target Hugging Face ZeroGPU, Gradio and
+Qdrant Cloud, subject to compatibility and resource limits.

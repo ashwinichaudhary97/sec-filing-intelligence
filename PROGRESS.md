@@ -2,33 +2,32 @@
 
 Last updated: 2026-12-02
 
-## Project Specifications
+## Planned Scope
 
-- Project: SEC Filing Intelligence
-- Corpus: 60 SEC 10-K filings
-- Companies: 20
-- Sector groups: 5
-- Fiscal years: 3
-- Development questions: 40
-- Held-out test questions: 40
+- 60 SEC 10-K filings
+- 20 companies across 5 sector groups
+- 3 fiscal years
+- 40 development questions
+- 40 held-out test questions
 - Primary metric: Recall@5
 
-## Engineering Principles
+## Development Rules
 
-- Prioritize correctness and a working end-to-end RAG system.
-- Keep the project simple and appropriate for a fresher.
-- Never compromise quality to make something work.
-- Verify assumptions, dependencies and library APIs.
-- Use standard practices and existing library implementations.
-- Avoid LangChain, LlamaIndex and unnecessary abstractions.
-- Avoid overfitting and held-out test leakage.
-- Use PowerShell locally and Kaggle for heavy computation.
-- Record meaningful failures and experimental results.
-- Mark work complete only after verification.
+- Correctness and a working RAG system first.
+- Simple implementation without overengineering.
+- Existing libraries instead of custom algorithms.
+- No LangChain or LlamaIndex.
+- Verified assumptions and library APIs.
+- No overfitting or held-out test leakage.
+- PowerShell locally and Kaggle for heavy computation.
+- Only meaningful project-specific failures in the failure log.
+- Completed work documented in past tense.
+- Future work documented in future tense.
+- Completion recorded only after verification.
 
-## Development Roadmap
+## Roadmap
 
-- [ ] Phase 0: Environment setup
+- [x] Phase 0: Environment setup
 - [ ] Phase 1: SEC2MD exploration
 - [ ] Phase 2: Corpus preparation
 - [ ] Phase 3: Benchmark construction
@@ -43,21 +42,15 @@ Last updated: 2026-12-02
 
 ## Phase 0: Environment Setup
 
-- [x] 0.1 System verification
-- [x] 0.2 Development tools configuration
-- [x] 0.3 Repository initialization
-  - [x] 0.3.1 Configure Git branch
-  - [x] 0.3.2 Verify project location
-  - [x] 0.3.3 Initialize Python project
-  - [x] 0.3.4 Configure project metadata
-  - [x] 0.3.5 Configure repository files
-  - [x] 0.3.6 Create progress and failure logs
-  - [x] 0.3.7 Validate environment and lockfile
-  - [x] 0.3.8 Initial commit and GitHub setup
-- [ ] 0.4 Code quality setup
-- [ ] 0.5 Cloud account verification
+- [x] Verified the local system and development tools.
+- [x] Initialized the Python project using uv.
+- [x] Configured Git and pushed the repository to GitHub.
+- [x] Installed Ruff and pytest.
+- [x] Passed local linting, formatting and smoke tests.
+- [x] Passed the first GitHub Actions CI run.
+- [x] Checked cloud account availability.
 
-## Verified Environment
+### Local Environment
 
 - Windows 11, 64-bit
 - Windows PowerShell 5.1
@@ -66,19 +59,30 @@ Last updated: 2026-12-02
 - Python: 3.11.9
 - Git: 2.56.0
 - uv: 0.13.3
+- Ruff: 0.17.6
+- pytest: 9.2.0
+
+### Cloud Access
+
+- Kaggle access was confirmed.
+- ZeroGPU eligibility was confirmed by the account holder.
+- Qdrant free cluster availability was confirmed.
+- The SEC submissions API returned valid JSON in the browser.
+
+Cloud runtime performance and programmatic SEC access
+were not tested during this phase.
 
 ## Current Status
 
-- Last verified step: 0.3.8
-- Current step: 0.4.1
-- Known blockers: None
+- Phase 0 setup was completed.
+- No project-specific failures were recorded.
+- No known blockers were identified.
 
-## Pending Decisions
+## Future Work
 
-- Final corpus companies and fiscal years
-- SEC2MD chunking configuration
-- Embedding and reranking models
-- Generation model
-- Financial reasoning scope
-- ZeroGPU eligibility and compatibility
-- Cloud resource capacity
+Phase 1 will explore SEC2MD and EdgarTools using a single
+SEC 10-K filing before expanding the corpus.
+
+The final corpus, chunking configuration, models and
+cloud resource requirements will be determined through
+testing and evaluation.
