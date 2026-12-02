@@ -14,15 +14,36 @@ A financial RAG project focused on SEC 10-K filings.
 ## Project Status
 
 The development environment was configured using Python 3.11
-and uv. The repository was initialized and pushed to GitHub.
+and uv. Ruff, pytest and GitHub Actions were configured.
 
-Ruff, pytest and GitHub Actions were configured.
-Local checks and the first CI run passed.
+Apple's FY2025 10-K was downloaded using EdgarTools and
+processed using SEC2MD.
+
+Section-aware chunking was implemented using SEC2MD's native
+chunker. A small preprocessing layer preserved financial table
+titles, units, year headers and preceding row-group headings
+when tables were split.
+
+## Initial Validation
+
+- 23 sections were processed into 128 chunks.
+- All 277 unique section elements were covered.
+- All 458 rows across 49 standard section tables were preserved.
+- 22 sampled financial values matched the original SEC HTML.
+- 391 source references were checked without mapping errors.
+- All 12 unit tests passed.
+
+These results were obtained from one filing.
 
 ## Future Work
 
-The system will use SEC2MD for filing processing and will
-evaluate retrieval methods using a held-out benchmark.
+The corpus will be expanded to 60 filings.
+
+Front matter will be included where relevant, and chunk sizes
+will be checked against the selected embedding model's tokenizer.
+
+Retrieval methods will be evaluated using development and
+held-out test questions.
 
 Deployment will target Hugging Face ZeroGPU, Gradio and
 Qdrant Cloud, subject to compatibility and resource limits.

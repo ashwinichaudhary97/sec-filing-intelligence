@@ -4,7 +4,10 @@ version = "0.1.0"
 description = "An evaluated financial RAG system for research and analysis of SEC 10-K filings."
 readme = "README.md"
 requires-python = ">=3.11,<3.12"
-dependencies = []
+dependencies = [
+    "edgartools>=6.5.0",
+    "sec2md>=0.1.25",
+]
 
 [build-system]
 requires = ["uv_build>=0.13.3,<0.14.0"]
