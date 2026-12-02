@@ -1,49 +1,87 @@
-# SEC Filing Intelligence
+﻿# SEC Filing Intelligence
 
 A financial RAG project focused on SEC 10-K filings.
 
-## Planned Scope
-
-- 60 SEC 10-K filings
-- 20 companies across 5 sector groups
-- 3 fiscal years
-- 40 development questions
-- 40 held-out test questions
-- Primary retrieval metric: Recall@5
-
 ## Project Status
 
-The development environment was configured using Python 3.11
-and uv. Ruff, pytest and GitHub Actions were configured.
+The development environment and document processing pipeline
+were completed. The retrieval corpus was frozen and its
+byte-for-byte reproducibility was verified.
 
-Apple's FY2025 10-K was downloaded using EdgarTools and
-processed using SEC2MD.
+## Corpus
 
-Section-aware chunking was implemented using SEC2MD's native
-chunker. A small preprocessing layer preserved financial table
-titles, units, year headers and preceding row-group headings
-when tables were split.
+| Metric | Count |
+| --- | ---: |
+| Companies | 20 |
+| Sector groups | 5 |
+| Fiscal years | 2023-2025 |
+| SEC 10-K filings | 60 |
+| Parsed pages | 7,000 |
+| Source elements | 40,602 |
+| Table elements | 8,294 |
+| Retrieval chunks | 28,185 |
 
-## Initial Validation
+## Document Processing
 
-- 23 sections were processed into 128 chunks.
-- All 277 unique section elements were covered.
-- All 458 rows across 49 standard section tables were preserved.
-- 22 sampled financial values matched the original SEC HTML.
-- 391 source references were checked without mapping errors.
-- All 12 unit tests passed.
+EdgarTools was used to acquire filings and verify fiscal-year
+metadata. SEC2MD was used for parsing and native chunking.
 
-These results were obtained from one filing.
+Full-document chunking retained elements outside extracted
+sections. A small preprocessing layer restored financial
+table context during native splitting.
+
+Chunk lengths were checked using the pinned BGE tokenizer.
+Oversized chunks were corrected using native block boundaries
+and tokenizer-aware splitting.
+
+Source references, filing metadata and available section
+metadata were retained.
+
+## Validation
+
+- All 60 parsed filings were verified.
+- All 40,602 source element IDs were covered.
+- Content coverage screening reported zero flags.
+- All 28,185 chunks met the 512-token embedding limit.
+- Only 96 native chunks required overflow correction.
+- Regeneration produced an identical chunk artifact hash.
+- All 22 automated tests passed.
+
+Content coverage screening did not establish complete
+semantic preservation or verify every financial table
+relationship against the original HTML.
+
+Corrected fragments retained parent-level provenance.
+
+## Technology
+
+- Python 3.11 and uv
+- EdgarTools
+- SEC2MD
+- Hugging Face Tokenizers
+- Semantic Text Splitter
+- BAAI/bge-small-en-v1.5
+- Ruff, pytest and GitHub Actions
+
+## Local Setup
+
+Python 3.11 and uv were used for the local environment.
+
+    uv sync --locked
+    uv run --locked ruff check .
+    uv run --locked pytest -q
+
+Corpus configurations and manifests were retained in Git.
+Raw filings and generated artifacts were excluded.
 
 ## Future Work
 
-The corpus will be expanded to 60 filings.
+The benchmark will contain 40 development questions and
+40 held-out test questions.
 
-Front matter will be included where relevant, and chunk sizes
-will be checked against the selected embedding model's tokenizer.
+Dense, sparse and hybrid retrieval will be evaluated using
+Recall@5 as the primary metric. Reranking and grounded answer
+generation will be evaluated afterward.
 
-Retrieval methods will be evaluated using development and
-held-out test questions.
-
-Deployment will target Hugging Face ZeroGPU, Gradio and
+Deployment will target Gradio, Hugging Face ZeroGPU and
 Qdrant Cloud, subject to compatibility and resource limits.

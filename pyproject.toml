@@ -6,7 +6,10 @@ readme = "README.md"
 requires-python = ">=3.11,<3.12"
 dependencies = [
     "edgartools>=6.5.0",
+    "huggingface-hub>=2.5.0",
     "sec2md>=0.1.25",
+    "semantic-text-splitter>=0.33.6",
+    "tokenizers>=0.23.3",
 ]
 
 [build-system]

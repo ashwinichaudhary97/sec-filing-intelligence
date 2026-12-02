@@ -1,15 +1,6 @@
-# Project Progress
+﻿# Project Progress
 
 Last updated: 2026-12-02
-
-## Planned Scope
-
-- 60 SEC 10-K filings
-- 20 companies across 5 sector groups
-- 3 fiscal years
-- 40 development questions
-- 40 held-out test questions
-- Primary metric: Recall@5
 
 ## Development Rules
 
@@ -43,22 +34,31 @@ Last updated: 2026-12-02
 ## Phase 0: Environment Setup
 
 - Configured Python, uv, Git, Ruff and pytest.
-- Initialized the repository and configured GitHub Actions.
+- Configured GitHub Actions.
 - Checked cloud account availability.
 - Passed local tests and CI.
 
 ## Phase 1: SEC2MD Exploration
 
-- Downloaded and processed Apple's FY2025 10-K.
-- Implemented section-aware, structure-preserving chunking.
-- Preserved financial table context during splitting.
-- Verified 458 table rows and 22 sampled financial values.
-- Verified source traceability.
+- Processed Apple's FY2025 10-K.
+- Explored native chunking and financial table preservation.
+- Verified sampled financial values and source traceability.
 - Passed local tests and CI.
+
+## Phase 2: Corpus Preparation
+
+- Acquired and verified 60 filings across 20 companies.
+- Parsed and froze the complete document corpus.
+- Included elements outside extracted sections.
+- Verified the selected embedding tokenizer.
+- Corrected oversized chunks without silent truncation.
+- Froze 28,185 retrieval chunks.
+- Verified source coverage and byte-for-byte reproducibility.
+- Passed 22 automated tests.
 
 ## Future Work
 
-- The corpus will be expanded to 60 filings.
-- Relevant front matter will be included.
-- Chunking will be validated across multiple companies.
-- Embedding token limits and retrieval quality will be evaluated.
+- Phase 2 will be closed after repository and CI verification.
+- The benchmark will contain 40 development and 40 held-out
+  questions.
+- Retrieval quality will be evaluated using Recall@5.

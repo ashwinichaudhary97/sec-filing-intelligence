@@ -1,0 +1,58 @@
+{
+  "version": "v1",
+  "status": "frozen",
+  "corpus_manifest": "data/manifests/corpus_v1.json",
+  "corpus_manifest_sha256": "6f0cdd0ea037fb4095ce3b04fb4a98c11a2da463377d0b9bd7f961c5ef3824ad",
+  "chunks_path": "data/processed/corpus_v1/chunks.jsonl",
+  "chunks_sha256": "89a746338117f8de07b2701becc0f97a2cdbb181af98a1a6dbe006f4d5bbf928",
+  "size_bytes": 101319738,
+  "companies": 20,
+  "sectors": 5,
+  "fiscal_years": [
+    2023,
+    2024,
+    2025
+  ],
+  "filings": 60,
+  "source_elements": 40602,
+  "native_chunks": 27986,
+  "unchanged_chunks": 27890,
+  "corrected_parents": 96,
+  "corrected_fragments": 295,
+  "final_chunks": 28185,
+  "maximum_actual_tokens": 510,
+  "mean_actual_tokens": 301.04,
+  "chunking": {
+    "chunk_size": 320,
+    "chunk_overlap": 64,
+    "max_table_tokens": 256,
+    "actual_token_limit": 512
+  },
+  "embedding": {
+    "model_id": "BAAI/bge-small-en-v1.5",
+    "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+    "embedding_dimension": 384,
+    "max_sequence_tokens": 512,
+    "distance": "cosine",
+    "normalize_embeddings": true,
+    "query_instruction": "Represent this sentence for searching relevant passages: "
+  },
+  "dependencies": {
+    "sec2md": "0.1.25",
+    "tokenizers": "0.23.3",
+    "huggingface-hub": "2.5.0",
+    "semantic-text-splitter": "0.33.6"
+  },
+  "validation": {
+    "source_element_id_coverage": 1.0,
+    "content_screening_flags": 0,
+    "oversized_chunks": 0,
+    "byte_for_byte_reproducible": true,
+    "regression_tests_passed": 22
+  },
+  "limitations": [
+    "Content-unit coverage did not establish complete semantic or table relationship preservation.",
+    "Section metadata remained optional.",
+    "Corrected fragments retained parent-level provenance."
+  ]
+}

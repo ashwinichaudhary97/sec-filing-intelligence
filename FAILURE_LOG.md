@@ -1,26 +1,39 @@
-# Failure Log
+﻿# Failure Log
 
-Problems encountered while building and evaluating the RAG system,
-what caused them, and what worked or did not work.
+Problems encountered while building and evaluating the RAG
+system, what caused them, and what worked or did not work.
 
 ## Financial table splitting
 
-Reducing SEC2MD's maximum table size to 512 tokens split Apple's
-cash flow statement into two blocks. The statement title was lost,
-and the second block did not retain the year headers or financial
-units.
+Reducing SEC2MD's maximum table size split Apple's cash flow
+statement and removed important table context.
 
-The split also introduced derived element IDs.
+A small preprocessing layer separated the context before
+native splitting and restored it afterward. Preceding
+row-group headings were also retained.
 
-Keeping the table intact preserved its context but produced
-larger chunks.
+The sample validation preserved 458 rows across 49 standard
+section tables.
 
-A small preprocessing layer separated the table context before
-native splitting and restored it afterward. Preceding row-group
-headings were also retained.
+## Incomplete section extraction
 
-The integrated pipeline preserved all 458 rows across 49
-standard section tables in the sample filing.
+Some filings contained elements outside extracted sections.
+Section extraction also returned no sections for certain
+filings.
 
-Actual embedding token limits and retrieval effectiveness
-will be evaluated later.
+Full-document chunking retained these elements instead of
+discarding them. Section metadata remained optional.
+
+## Embedding token overflow
+
+SEC2MD's estimated token counts differed from the selected
+embedding tokenizer. Smaller native chunk sizes reduced the
+number of oversized chunks but did not eliminate them.
+
+The remaining 96 oversized chunks were corrected using
+native block boundaries and tokenizer-aware splitting.
+Header-only tables required separate cell handling.
+
+The final corpus contained no chunks above the embedding
+token limit. Content coverage screening reported no flags,
+although complete semantic preservation was not established.
