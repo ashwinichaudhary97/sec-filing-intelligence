@@ -1,4 +1,4 @@
-﻿# Project Progress
+# Project Progress
 
 Last updated: 2026-12-02
 
@@ -20,7 +20,7 @@ Last updated: 2026-12-02
 
 - [x] Phase 0: Environment setup
 - [x] Phase 1: SEC2MD exploration
-- [ ] Phase 2: Corpus preparation
+- [x] Phase 2: Corpus preparation
 - [ ] Phase 3: Benchmark construction
 - [ ] Phase 4: Embedding and indexing
 - [ ] Phase 5: Baseline retrieval
@@ -55,10 +55,10 @@ Last updated: 2026-12-02
 - Froze 28,185 retrieval chunks.
 - Verified source coverage and byte-for-byte reproducibility.
 - Passed 22 automated tests.
+- Cleaned the repository and passed GitHub CI.
 
 ## Future Work
 
-- Phase 2 will be closed after repository and CI verification.
 - The benchmark will contain 40 development and 40 held-out
   questions.
 - Retrieval quality will be evaluated using Recall@5.
