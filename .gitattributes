@@ -1,0 +1,3 @@
+data/benchmark/*.jsonl text eol=lf
+data/benchmark/*.json text eol=lf
+data/manifests/*.json text eol=lf
