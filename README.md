@@ -1,4 +1,4 @@
-﻿# SEC Filing Intelligence
+# SEC Filing Intelligence
 
 A financial RAG project focused on SEC 10-K filings.
 
@@ -110,3 +110,23 @@ The held-out benchmark will be constructed after the initial
 dense retrieval evaluation and development benchmark quality
 assessment. It will remain independent of model-specific
 retrieval failures and will not be used for system tuning.
+
+## Dense Embedding and Indexing
+
+Generated 28,185 normalized, 384-dimensional FP32 embeddings
+using BAAI/bge-small-en-v1.5 at a pinned model revision.
+Used a locked Python 3.11.9 environment on a Kaggle Tesla T4 GPU.
+
+Stored all embeddings and complete chunk payloads in Qdrant Cloud
+using cosine similarity, deterministic point IDs, and metadata
+indexes for ticker, fiscal year, and accession.
+
+Verified artifact hashes, chunk-to-vector alignment, remote point
+count, all uploaded point IDs and payloads, sampled stored vectors,
+collection persistence, dense search, and metadata filtering.
+
+Preserved the embedding and indexing manifests in data/manifests.
+Kept the generated vector matrix and processed corpus outside Git.
+
+Reserved sparse vector configuration for future hybrid retrieval.
+Retrieval quality will be evaluated against the development benchmark.

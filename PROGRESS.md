@@ -77,3 +77,17 @@ Last updated: 2026-12-02
 
 Phase 3 remained partially complete pending held-out
 benchmark construction.
+
+## Phase 4 - Embedding and Vector Indexing (Completed)
+
+- Verified the frozen corpus and embedding configuration.
+- Established a locked GPU embedding environment.
+- Generated and preserved 28,185 dense embeddings.
+- Verified chunk-to-vector alignment and artifact integrity.
+- Created the Qdrant collection and uploaded all points.
+- Verified every uploaded point ID and payload.
+- Verified sampled vectors, collection persistence, dense search,
+  and metadata filtering.
+- Preserved the embedding and indexing manifests.
+
+Next: Phase 5 - Baseline Dense Retrieval.

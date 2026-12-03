@@ -1,0 +1,88 @@
+{
+  "version": "v1",
+  "status": "validated",
+  "collection": "sec_filings_v1",
+  "corpus_version": "v1",
+  "point_count": 28185,
+  "dense_vector": {
+    "name": "dense",
+    "dimension": 384,
+    "distance": "cosine",
+    "quantization": null
+  },
+  "reserved_sparse_vector": "sparse",
+  "payload_storage": "on_disk",
+  "payload_schema": "complete_chunk_record",
+  "payload_indexes": {
+    "ticker": "keyword",
+    "fiscal_year": "integer",
+    "accession": "keyword"
+  },
+  "point_id_scheme": "deterministic_uuid5",
+  "collection_metadata": {
+    "corpus_version": "v1",
+    "embedding_model": "BAAI/bge-small-en-v1.5",
+    "embedding_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+    "chunks_sha256": "89a746338117f8de07b2701becc0f97a2cdbb181af98a1a6dbe006f4d5bbf928",
+    "vectors_sha256": "ce013ad419e18f7d1c45b00c69a9c585712e6e21a6fefa97b7d5532f04bd9067"
+  },
+  "embedding_manifest": "data/manifests/embeddings_v1.json",
+  "embedding_manifest_sha256": "75e5e74aeb614a3d05a7137cfadcaceb38740ad78e72f6b21a5c601f4cd52f05",
+  "indexing_script": "scripts/index_dense_vectors.py",
+  "indexing_script_sha256": "c1bcebff19135d4a25977847e7203a8234aa139c071bf8864f488108f0a8a2e5",
+  "qdrant_client_version": "1.20.0",
+  "qdrant_server_version": "1.20.3",
+  "collection_status": "green",
+  "indexed_vectors_count": 26880,
+  "validation": {
+    "exact_point_count": true,
+    "fresh_connection": true,
+    "collection_configuration": true,
+    "sample_vectors_verified": 5,
+    "sample_payloads_verified": 5,
+    "normal_dense_search": true,
+    "metadata_filtering": true,
+    "search_diagnostics": [
+      {
+        "row": 0,
+        "top_score": 1.0000001,
+        "exact_top_score": 1.0000001,
+        "top5_overlap": 5,
+        "self_in_top5": true
+      },
+      {
+        "row": 7046,
+        "top_score": 1.0,
+        "exact_top_score": 1.0,
+        "top5_overlap": 5,
+        "self_in_top5": true
+      },
+      {
+        "row": 14092,
+        "top_score": 1.0,
+        "exact_top_score": 1.0,
+        "top5_overlap": 5,
+        "self_in_top5": true
+      },
+      {
+        "row": 21138,
+        "top_score": 1.0,
+        "exact_top_score": 1.0,
+        "top5_overlap": 5,
+        "self_in_top5": true
+      },
+      {
+        "row": 28184,
+        "top_score": 1.0000001,
+        "exact_top_score": 1.0000001,
+        "top5_overlap": 5,
+        "self_in_top5": true
+      }
+    ],
+    "previous_upload_verification": {
+      "all_point_ids_verified": 28185,
+      "all_payloads_verified": 28185,
+      "reported_by": "project_author"
+    }
+  }
+}
