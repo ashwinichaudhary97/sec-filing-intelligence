@@ -85,3 +85,28 @@ generation will be evaluated afterward.
 
 Deployment will target Gradio, Hugging Face ZeroGPU and
 Qdrant Cloud, subject to compatibility and resource limits.
+
+## Development Benchmark
+
+A 40-question development benchmark was constructed from
+the frozen corpus of 60 annual filings across 20 companies.
+
+All 40 questions, reference answers and supporting evidence
+underwent multiple rounds of rigorous manual verification
+by the project author. Automated checks validated the
+benchmark schema, evidence references and artifact integrity.
+
+The final set contained 34 answerable and 6 unanswerable
+questions covering narrative, numerical, cross-year,
+cross-company, multi-section and calculation tasks.
+
+The development benchmark was frozen before retrieval
+experiments. Its SHA-256 hash was recorded in the benchmark
+manifest.
+
+### Future evaluation
+
+The held-out benchmark will be constructed after the initial
+dense retrieval evaluation and development benchmark quality
+assessment. It will remain independent of model-specific
+retrieval failures and will not be used for system tuning.

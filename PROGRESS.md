@@ -62,3 +62,18 @@ Last updated: 2026-12-02
 - The benchmark will contain 40 development and 40 held-out
   questions.
 - Retrieval quality will be evaluated using Recall@5.
+
+## Phase 3 - Development Benchmark
+
+- Defined the benchmark schema and validation rules.
+- Constructed and screened 50 development question candidates.
+- Completed multiple rounds of rigorous manual verification
+  of all 40 retained questions, answers and source evidence.
+- Validated and froze the final development benchmark.
+- Recorded the benchmark hash and accepted distribution deviations.
+- Deferred held-out construction until after the initial
+  dense retrieval evaluation.
+- Retained the held-out set exclusively for final evaluation.
+
+Phase 3 remained partially complete pending held-out
+benchmark construction.

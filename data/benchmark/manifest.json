@@ -1,0 +1,109 @@
+{
+  "version": "v1",
+  "status": "development_frozen",
+  "corpus_manifest": "data/manifests/corpus_v1.json",
+  "corpus_manifest_sha256": "6f0cdd0ea037fb4095ce3b04fb4a98c11a2da463377d0b9bd7f961c5ef3824ad",
+  "chunks_manifest": "data/manifests/chunks_v1.json",
+  "chunks_manifest_sha256": "5d4299ec14bdd8cb53b76843c62921f3c1c0e4e2d0cc09858c97a57afe965f2b",
+  "development": {
+    "status": "frozen",
+    "path": "data/benchmark/dev.jsonl",
+    "sha256": "a12f39bbf3a67d63e2c1ab85f3a846df89ef7775c37add1d23fd067be9c94a5c",
+    "questions": 40,
+    "answerable": 34,
+    "unanswerable": 6,
+    "companies": [
+      "AAPL",
+      "ABBV",
+      "AMZN",
+      "BAC",
+      "COST",
+      "CVX",
+      "EOG",
+      "GS",
+      "JNJ",
+      "MRK",
+      "MS",
+      "MSFT",
+      "NVDA",
+      "ORCL",
+      "PFE",
+      "PG",
+      "SLB",
+      "V",
+      "WMT",
+      "XOM"
+    ],
+    "categories": {
+      "single_source_numerical": 8,
+      "single_source_narrative": 9,
+      "cross_year": 5,
+      "calculation": 3,
+      "multi_section": 4,
+      "cross_company": 5,
+      "unanswerable": 6
+    },
+    "difficulty": {
+      "easy": 12,
+      "medium": 22,
+      "hard": 6
+    },
+    "topics": {
+      "business": 5,
+      "mda": 7,
+      "risk_factors": 3,
+      "financial_position": 4,
+      "cash_flow": 6,
+      "capital_allocation": 3,
+      "accounting": 3,
+      "financial_performance": 9
+    },
+    "evidence_types": {
+      "text": 23,
+      "table": 10,
+      "mixed": 1,
+      "none": 6
+    },
+    "evidence_units": 51,
+    "evidence_locations": 69,
+    "validation": {
+      "schema_validated": true,
+      "artifact_integrity_verified": true,
+      "annotation_method": "AI-assisted",
+      "retrieval_performance_used_for_selection": false,
+      "manual_verification_completed": true,
+      "manually_verified_questions": 40,
+      "manual_review_rounds": "multiple",
+      "manual_verification_scope": [
+        "question correctness",
+        "reference answer correctness",
+        "supporting source evidence",
+        "financial values, units and periods",
+        "corpus-relative unanswerability"
+      ],
+      "manual_verification_reported_by": "project author",
+      "automated_unanswerability_screening": "heuristic",
+      "manual_unanswerability_review_completed": true
+    },
+    "design_deviations": [
+      "Four multi-section questions were retained instead of five.",
+      "Nine narrative questions were retained instead of eight.",
+      "The final difficulty distribution was 12 easy, 22 medium and 6 hard."
+    ]
+  },
+  "held_out": {
+    "status": "deferred",
+    "planned_questions": 40,
+    "private_until_final_evaluation": true,
+    "construction_trigger": "Completion of initial dense retrieval evaluation and development benchmark quality assessment",
+    "used_for_system_tuning": false
+  },
+  "evaluation_protocol": {
+    "primary_retrieval_metric": "Recall@5",
+    "development_used_for_tuning": true,
+    "held_out_used_for_tuning": false,
+    "held_out_construction_model_specific": false,
+    "held_out_frozen_before_further_optimization": true,
+    "benchmark_revisions_versioned": true
+  }
+}
