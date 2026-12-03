@@ -130,3 +130,28 @@ Kept the generated vector matrix and processed corpus outside Git.
 
 Reserved sparse vector configuration for future hybrid retrieval.
 Retrieval quality will be evaluated against the development benchmark.
+
+## Dense retrieval baseline
+
+The dense baseline used BAAI/bge-small-en-v1.5 and Qdrant cosine similarity search over 28,185 chunks. All 40 development questions were executed locally using CPU inference, without metadata filtering, query rewriting, or reranking.
+
+| Metric | Result |
+|---|---:|
+| Recall@5 | 48.53% |
+| Recall@10 | 61.76% |
+| MRR@10 | 0.3756 |
+| Complete Evidence@5 | 35.29% |
+| Mean retrieval latency | 355.88 ms |
+
+Retrieval metrics were calculated over 34 answerable questions. Six unanswerable questions were excluded from retrieval scoring.
+
+Evidence matching required the correct filing accession, overlapping source-element IDs, and normalized supporting text within the retrieved chunk. This conservative method could undercount equivalent or fragmented evidence.
+
+Two local executions produced identical retrieval scores.
+
+The baseline was executed with:
+
+    uv sync --locked --project environments/retrieval
+    uv run --locked --project environments/retrieval python scripts/evaluate_dense.py
+
+Qdrant credentials were entered interactively. Aggregate results were saved in results/dense_baseline_v1.json.

@@ -91,3 +91,13 @@ benchmark construction.
 - Preserved the embedding and indexing manifests.
 
 Next: Phase 5 - Baseline Dense Retrieval.
+
+## Phase 5 - Dense retrieval baseline
+
+- Implemented dense retrieval and automated evidence scoring.
+- Executed all 40 development questions locally using CPU inference.
+- Obtained Recall@5 of 48.53% and Recall@10 of 61.76%.
+- Repeated the benchmark and obtained identical retrieval scores.
+- Added evaluator regression tests and preserved baseline results.
+
+Next: End-to-end answer generation with source citations.
