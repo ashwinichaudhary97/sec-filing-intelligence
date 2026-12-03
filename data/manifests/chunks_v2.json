@@ -1,0 +1,458 @@
+{
+  "version": "v2",
+  "status": "rebuilt_pending_retrieval_evaluation",
+  "corpus_manifest": "data/manifests/corpus_v1.json",
+  "corpus_manifest_sha256": "6f0cdd0ea037fb4095ce3b04fb4a98c11a2da463377d0b9bd7f961c5ef3824ad",
+  "chunks_path": "data/processed/corpus_v2/chunks.jsonl",
+  "chunks_sha256": "d566ed0247d1cd4352301a9f5cd29bdc4fdfd39ae2835a0e76a56b8267f31c5f",
+  "size_bytes": 101562783,
+  "filings": 60,
+  "source_elements": 40602,
+  "final_chunks": 28211,
+  "maximum_actual_tokens": 510,
+  "mean_actual_tokens": 301.6,
+  "overflow_corrected_fragments": 339,
+  "chunking": {
+    "chunk_size": 320,
+    "chunk_overlap": 64,
+    "max_table_tokens": 256,
+    "max_sequence_tokens": 512
+  },
+  "validation": {
+    "source_element_id_coverage": 1.0,
+    "oversized_chunks": 0,
+    "duplicate_chunk_ids": 0,
+    "empty_chunks": 0
+  },
+  "filing_stats": [
+    {
+      "ticker": "XOM",
+      "fiscal_year": 2023,
+      "chunks": 536,
+      "source_elements": 579,
+      "parsed_sha256": "71141be34eb5107900533a8930856b2770f82674894bd75f8afa0e09e52f22d3"
+    },
+    {
+      "ticker": "XOM",
+      "fiscal_year": 2024,
+      "chunks": 566,
+      "source_elements": 607,
+      "parsed_sha256": "fdf557885dd753c578b1db17168c64131a19a27643058ff2be0ab68751a0df01"
+    },
+    {
+      "ticker": "XOM",
+      "fiscal_year": 2025,
+      "chunks": 557,
+      "source_elements": 680,
+      "parsed_sha256": "976edf8fdc7a6664d7b7d7f93b692eac95a4e2e72078b2c6fef73429bc15203e"
+    },
+    {
+      "ticker": "BAC",
+      "fiscal_year": 2023,
+      "chunks": 1058,
+      "source_elements": 1141,
+      "parsed_sha256": "3269007c2c3764209ecb686cd3108c3018019ce0598ea986afacfb7f36f1ec41"
+    },
+    {
+      "ticker": "BAC",
+      "fiscal_year": 2024,
+      "chunks": 1048,
+      "source_elements": 1119,
+      "parsed_sha256": "4a5043f5708a934d828db66a9c89df6bdfe09aee74d8508cec0099a584720a19"
+    },
+    {
+      "ticker": "BAC",
+      "fiscal_year": 2025,
+      "chunks": 1039,
+      "source_elements": 1126,
+      "parsed_sha256": "f35dfc1ecaafc2f37e7ed6fcad57b62df33beb8e5e14b063cab38004c7785396"
+    },
+    {
+      "ticker": "PFE",
+      "fiscal_year": 2023,
+      "chunks": 647,
+      "source_elements": 783,
+      "parsed_sha256": "0da24bee982d2a2e5a4a84933a59aec4caa3c1386c1743f67239362f382e6a28"
+    },
+    {
+      "ticker": "PFE",
+      "fiscal_year": 2024,
+      "chunks": 633,
+      "source_elements": 757,
+      "parsed_sha256": "7c1f7b6e2feaddc2b401ca8498217137d7599a11c156abbcb052f81f37b18ddf"
+    },
+    {
+      "ticker": "PFE",
+      "fiscal_year": 2025,
+      "chunks": 626,
+      "source_elements": 754,
+      "parsed_sha256": "4b4ee5806f8fcaa330959fa05f22b63cac1833f13f222a6a7c974660a6764537"
+    },
+    {
+      "ticker": "PG",
+      "fiscal_year": 2023,
+      "chunks": 296,
+      "source_elements": 437,
+      "parsed_sha256": "97454148e1e81e3a0e2c406475d5648bf6b3f6ab68675bd53e30eb7cc5de056d"
+    },
+    {
+      "ticker": "PG",
+      "fiscal_year": 2024,
+      "chunks": 299,
+      "source_elements": 444,
+      "parsed_sha256": "fcc05da4498955f195dec28c37ef93ccc8ef5fd0f3d87d0c788f9b7598fef915"
+    },
+    {
+      "ticker": "PG",
+      "fiscal_year": 2025,
+      "chunks": 300,
+      "source_elements": 449,
+      "parsed_sha256": "6d7cec7a01374edacdb890abf626bc42ba3ea938380a29203c940363bda1da9c"
+    },
+    {
+      "ticker": "CVX",
+      "fiscal_year": 2023,
+      "chunks": 535,
+      "source_elements": 692,
+      "parsed_sha256": "38a7562344c7576c34f7e64d9ddb0e594748822ee9b280eb0010a9d24b7deb68"
+    },
+    {
+      "ticker": "CVX",
+      "fiscal_year": 2024,
+      "chunks": 563,
+      "source_elements": 723,
+      "parsed_sha256": "5dc81f336239c94b609f3927f84f30fa2729ad91c4a8ba5b17d677b10a987e13"
+    },
+    {
+      "ticker": "CVX",
+      "fiscal_year": 2025,
+      "chunks": 566,
+      "source_elements": 744,
+      "parsed_sha256": "9b2e5dd1050e0f43e6978868d73bf9264181ce6bcff40325c0cd9667a3f4fe5b"
+    },
+    {
+      "ticker": "WMT",
+      "fiscal_year": 2023,
+      "chunks": 336,
+      "source_elements": 472,
+      "parsed_sha256": "fa9ef7b597c5e328760489bf53d73de7d8c9eff225f03bf4390e0dead318399f"
+    },
+    {
+      "ticker": "WMT",
+      "fiscal_year": 2024,
+      "chunks": 343,
+      "source_elements": 494,
+      "parsed_sha256": "208ce97ae04f3a1ee58b38828134684861226d8afeb84738f077f11a7737e558"
+    },
+    {
+      "ticker": "WMT",
+      "fiscal_year": 2025,
+      "chunks": 338,
+      "source_elements": 489,
+      "parsed_sha256": "6896e08b75d6b471512075fadc95d35e924cc9ab19fefb1e44dc3a72afc183ea"
+    },
+    {
+      "ticker": "JNJ",
+      "fiscal_year": 2023,
+      "chunks": 426,
+      "source_elements": 567,
+      "parsed_sha256": "fff062ac0ab1b2e633eb397c8d4d56b23bb9aa05c623eee1422b29aeacfec342"
+    },
+    {
+      "ticker": "JNJ",
+      "fiscal_year": 2024,
+      "chunks": 430,
+      "source_elements": 569,
+      "parsed_sha256": "f03127e6503145742487a91a8a81c549017c06e52fc1f88b0fac8c0f0e964730"
+    },
+    {
+      "ticker": "JNJ",
+      "fiscal_year": 2025,
+      "chunks": 422,
+      "source_elements": 571,
+      "parsed_sha256": "7e688ce7b93e744e08bbb98dc24125fcb38877f7790c71a4c8060f7b43f50c4d"
+    },
+    {
+      "ticker": "MRK",
+      "fiscal_year": 2025,
+      "chunks": 622,
+      "source_elements": 780,
+      "parsed_sha256": "7fb9861af45391d0b321cb5cbf5106d997246278ce5390da744e30b6057354c2"
+    },
+    {
+      "ticker": "AAPL",
+      "fiscal_year": 2023,
+      "chunks": 195,
+      "source_elements": 293,
+      "parsed_sha256": "e0b4d08a883f85ffa2000995e8000deb3a195912b13a76235a74a106ca919dc2"
+    },
+    {
+      "ticker": "AAPL",
+      "fiscal_year": 2024,
+      "chunks": 196,
+      "source_elements": 296,
+      "parsed_sha256": "343f9ce41b73cb068c5d5688b2a4b1fc6a399e04c3b4d6f3025f421190b29571"
+    },
+    {
+      "ticker": "AAPL",
+      "fiscal_year": 2025,
+      "chunks": 198,
+      "source_elements": 293,
+      "parsed_sha256": "ce6e0edcda7fb83f7dd5623509287a5e409bc6277e24924d4b171c956faaf5b0"
+    },
+    {
+      "ticker": "EOG",
+      "fiscal_year": 2023,
+      "chunks": 398,
+      "source_elements": 533,
+      "parsed_sha256": "46c5984ee9ed2c1d313f9e529e975bd03100dd8e4c2c0dfc788f9a6f218c5930"
+    },
+    {
+      "ticker": "EOG",
+      "fiscal_year": 2024,
+      "chunks": 394,
+      "source_elements": 507,
+      "parsed_sha256": "a81c4d507e9b431c1481db7312d128911115e3c641095e181a8131529f440138"
+    },
+    {
+      "ticker": "EOG",
+      "fiscal_year": 2025,
+      "chunks": 400,
+      "source_elements": 542,
+      "parsed_sha256": "f37a01566a23abca673769bd4b9cbcad982f8446de0a2ed53c665e208603915e"
+    },
+    {
+      "ticker": "GS",
+      "fiscal_year": 2023,
+      "chunks": 1061,
+      "source_elements": 1698,
+      "parsed_sha256": "74c398b726147af26b480108391a75c6209095a8b6569a3703e839e1de8bde57"
+    },
+    {
+      "ticker": "GS",
+      "fiscal_year": 2024,
+      "chunks": 1058,
+      "source_elements": 1709,
+      "parsed_sha256": "334551d082966ec26e012e003cc8d301c0803d02a80eabab26a9e709ecb30445"
+    },
+    {
+      "ticker": "GS",
+      "fiscal_year": 2025,
+      "chunks": 1027,
+      "source_elements": 1703,
+      "parsed_sha256": "347ec98afd191b7cbcb89d9b26af910660c295d51384f23b09a2d93cf0b9c5ca"
+    },
+    {
+      "ticker": "MS",
+      "fiscal_year": 2023,
+      "chunks": 808,
+      "source_elements": 1411,
+      "parsed_sha256": "e72341b40304ce3211fe6925c01f4989e3d09a21455efc81a2ab402acb2b99ed"
+    },
+    {
+      "ticker": "MS",
+      "fiscal_year": 2024,
+      "chunks": 816,
+      "source_elements": 1410,
+      "parsed_sha256": "d2bca0335dd3c445f985329bb5bd284d6c32c2f96e51b8fb0675533266d9707c"
+    },
+    {
+      "ticker": "MS",
+      "fiscal_year": 2025,
+      "chunks": 821,
+      "source_elements": 1405,
+      "parsed_sha256": "c694403438426be83b33a76e5b61187275103789722cc00523df3d7c45ac4754"
+    },
+    {
+      "ticker": "COST",
+      "fiscal_year": 2023,
+      "chunks": 190,
+      "source_elements": 312,
+      "parsed_sha256": "2c42e586a7e068ec5ea8538bf6d9a3d2fbfde363919faf3a2289ce4ef09c4a9f"
+    },
+    {
+      "ticker": "COST",
+      "fiscal_year": 2024,
+      "chunks": 197,
+      "source_elements": 327,
+      "parsed_sha256": "b0c2f87f6350b8cf1d0c1d477f06ab7c9d387c819294bb5543ee8d5dbcb6512a"
+    },
+    {
+      "ticker": "COST",
+      "fiscal_year": 2025,
+      "chunks": 186,
+      "source_elements": 318,
+      "parsed_sha256": "daf2c5aa8d0996c89f36a04bec052e6cf703e7c5a880d1131a6cc09d0560e960"
+    },
+    {
+      "ticker": "ORCL",
+      "fiscal_year": 2023,
+      "chunks": 409,
+      "source_elements": 687,
+      "parsed_sha256": "1a90c0f4817cd85fbcae753217c6734eccf280ee35a5ad452a37bd03f879ec4c"
+    },
+    {
+      "ticker": "MSFT",
+      "fiscal_year": 2023,
+      "chunks": 327,
+      "source_elements": 657,
+      "parsed_sha256": "c12569837e2eb09f1fc34e723dd5d283c205babaff85ec8978fe874317297fa7"
+    },
+    {
+      "ticker": "SLB",
+      "fiscal_year": 2023,
+      "chunks": 228,
+      "source_elements": 380,
+      "parsed_sha256": "113a3eb06b93b9f3a3b8607b34aa64212314f410b8017560068fd692c9e76a3e"
+    },
+    {
+      "ticker": "ORCL",
+      "fiscal_year": 2024,
+      "chunks": 392,
+      "source_elements": 670,
+      "parsed_sha256": "1fc66e9e51a7fac24bfb3b616b5febda0054a33bfcf309667abe20ec0246feb9"
+    },
+    {
+      "ticker": "MSFT",
+      "fiscal_year": 2024,
+      "chunks": 346,
+      "source_elements": 674,
+      "parsed_sha256": "e0ab066bbee931c89d5467fff90ff688c39e3ac361623f38cba0f1286c5450d4"
+    },
+    {
+      "ticker": "SLB",
+      "fiscal_year": 2024,
+      "chunks": 227,
+      "source_elements": 386,
+      "parsed_sha256": "7df3ccb8416408e752f5ad1bac6d140b0a96104a75f78037c396eefc76815463"
+    },
+    {
+      "ticker": "ORCL",
+      "fiscal_year": 2025,
+      "chunks": 386,
+      "source_elements": 641,
+      "parsed_sha256": "4e02330668ae8f8baa88c7c3662e1fa29d0eadb64c0eba79cedcc20b138489f8"
+    },
+    {
+      "ticker": "MSFT",
+      "fiscal_year": 2025,
+      "chunks": 317,
+      "source_elements": 616,
+      "parsed_sha256": "89ebbc6ebbe3522dfae08a0922aa23fc5b303992b45c4030313ba8672fa82f3c"
+    },
+    {
+      "ticker": "AMZN",
+      "fiscal_year": 2023,
+      "chunks": 261,
+      "source_elements": 451,
+      "parsed_sha256": "20a4942fa0482abceb5c769274948eaffefd840f9709a8173545c98f7ef60f67"
+    },
+    {
+      "ticker": "AMZN",
+      "fiscal_year": 2024,
+      "chunks": 256,
+      "source_elements": 447,
+      "parsed_sha256": "12fe757d6f47fa79b6f51728a7caa7e1c2af0d4bc75250c3d4a82e52e6ecc6f0"
+    },
+    {
+      "ticker": "AMZN",
+      "fiscal_year": 2025,
+      "chunks": 267,
+      "source_elements": 457,
+      "parsed_sha256": "557af75fe803dc9d5de2ff25923b8b448951d25979503b0c53ee54a26acab07b"
+    },
+    {
+      "ticker": "NVDA",
+      "fiscal_year": 2023,
+      "chunks": 283,
+      "source_elements": 491,
+      "parsed_sha256": "aaf42390d13c8e8920c07fde440f691205a6ea555dbf78eaa7a216e2d532f432"
+    },
+    {
+      "ticker": "NVDA",
+      "fiscal_year": 2024,
+      "chunks": 289,
+      "source_elements": 498,
+      "parsed_sha256": "713c4ca6ce683f897c3e55858951edbe7e212f846c292aee7e2f4dfc724e900a"
+    },
+    {
+      "ticker": "NVDA",
+      "fiscal_year": 2025,
+      "chunks": 299,
+      "source_elements": 504,
+      "parsed_sha256": "f3304442c273abd9d91aad6d32ffa188f21b581fa5f9236f86ff4333c79f76c3"
+    },
+    {
+      "ticker": "SLB",
+      "fiscal_year": 2025,
+      "chunks": 247,
+      "source_elements": 411,
+      "parsed_sha256": "a533e47bb585334eb6fc597cb9703107b44bf06acc5ad88456e4cdc14241dd44"
+    },
+    {
+      "ticker": "V",
+      "fiscal_year": 2023,
+      "chunks": 371,
+      "source_elements": 620,
+      "parsed_sha256": "1e670c2e44c8e3c65fa33b16fe09f90060bcd0bf3e1dd9c39af7abdee50f49f4"
+    },
+    {
+      "ticker": "V",
+      "fiscal_year": 2024,
+      "chunks": 385,
+      "source_elements": 553,
+      "parsed_sha256": "37f4f4a01d2db9daf2ec6586bc4c605b1e46314d39cfc5116f755476b756be75"
+    },
+    {
+      "ticker": "V",
+      "fiscal_year": 2025,
+      "chunks": 397,
+      "source_elements": 577,
+      "parsed_sha256": "cbe8cec5706851e3f47e7455829d28eba0d33695f8f7d48c25e412a4cf66c179"
+    },
+    {
+      "ticker": "ABBV",
+      "fiscal_year": 2023,
+      "chunks": 391,
+      "source_elements": 542,
+      "parsed_sha256": "82d9727e8136baf9cdf1bbff88de6d9b96eb8a32ab314a8862f1b2100b4851ac"
+    },
+    {
+      "ticker": "ABBV",
+      "fiscal_year": 2024,
+      "chunks": 408,
+      "source_elements": 561,
+      "parsed_sha256": "29ad3aaebb3e7605db19bcfc99194d0d28371b9cae63655fcc707067379c9f4d"
+    },
+    {
+      "ticker": "ABBV",
+      "fiscal_year": 2025,
+      "chunks": 410,
+      "source_elements": 570,
+      "parsed_sha256": "58dd222ae84b1e6d4c88422ef177c01a32022fff7676b1095501f0251a2d53b7"
+    },
+    {
+      "ticker": "MRK",
+      "fiscal_year": 2023,
+      "chunks": 584,
+      "source_elements": 730,
+      "parsed_sha256": "ab306f74d5bca83e45f09a7527ea800a731e81a6507b128d4ee27cf9ac509f44"
+    },
+    {
+      "ticker": "MRK",
+      "fiscal_year": 2024,
+      "chunks": 600,
+      "source_elements": 745,
+      "parsed_sha256": "c4d832f10cbfd53f6d00f938e8eb131e5f24963712e7b9b0e0004b77436ec6a8"
+    }
+  ],
+  "embedding": {
+    "model_id": "BAAI/bge-small-en-v1.5",
+    "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+    "embedding_dimension": 384,
+    "max_sequence_tokens": 512,
+    "distance": "cosine",
+    "normalize_embeddings": true,
+    "query_instruction": "Represent this sentence for searching relevant passages: "
+  }
+}

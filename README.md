@@ -1,157 +1,118 @@
-# SEC Filing Intelligence
+﻿# SEC Filing Intelligence
 
-A financial RAG project focused on SEC 10-K filings.
+A financial retrieval-augmented generation project focused on SEC 10-K filings.
 
 ## Project Status
 
-The development environment and document processing pipeline
-were completed. The retrieval corpus was frozen and its
-byte-for-byte reproducibility was verified.
+The document processing, embedding, indexing and retrieval pipelines were implemented and verified. Answer generation and source citations remained pending.
 
 ## Corpus
 
 | Metric | Count |
-| --- | ---: |
+|---|---:|
 | Companies | 20 |
 | Sector groups | 5 |
 | Fiscal years | 2023-2025 |
 | SEC 10-K filings | 60 |
 | Parsed pages | 7,000 |
 | Source elements | 40,602 |
-| Table elements | 8,294 |
-| Retrieval chunks | 28,185 |
+| Retrieval chunks (v2) | 28,211 |
 
-## Document Processing
+## Retrieval Architecture
 
-EdgarTools was used to acquire filings and verify fiscal-year
-metadata. SEC2MD was used for parsing and native chunking.
+    SEC 10-K filings
+        -> EdgarTools acquisition
+        -> SEC2MD parsing and chunking
+        -> Dense and BM25 embeddings
+        -> Qdrant Cloud
 
-Full-document chunking retained elements outside extracted
-sections. A small preprocessing layer restored financial
-table context during native splitting.
+    User question
+        -> Company and fiscal-year scope
+        -> Dense and BM25 retrieval
+        -> Native reciprocal rank fusion
+        -> Cross-encoder reranking
+        -> Top 5 evidence chunks
 
-Chunk lengths were checked using the pinned BGE tokenizer.
-Oversized chunks were corrected using native block boundaries
-and tokenizer-aware splitting.
+EdgarTools was used for filing acquisition and fiscal-year verification. SEC2MD handled document parsing and native chunking. Lightweight preprocessing preserved financial table context.
 
-Source references, filing metadata and available section
-metadata were retained.
+BGE-small-en-v1.5 generated dense embeddings. Qdrant BM25 provided sparse retrieval, and native reciprocal rank fusion combined both retrieval methods.
 
-## Validation
+The selected retriever applied temporal metadata filtering, retrieved 50 fused candidates and reranked them using BGE-reranker-base.
 
-- All 60 parsed filings were verified.
-- All 40,602 source element IDs were covered.
-- Content coverage screening reported zero flags.
-- All 28,185 chunks met the 512-token embedding limit.
-- Only 96 native chunks required overflow correction.
-- Regeneration produced an identical chunk artifact hash.
-- All 22 automated tests passed.
+## Development Benchmark
 
-Content coverage screening did not establish complete
-semantic preservation or verify every financial table
-relationship against the original HTML.
+The development benchmark contained 40 manually verified questions, including 34 answerable and 6 unanswerable questions.
 
-Corrected fragments retained parent-level provenance.
+Questions covered narrative disclosures, financial figures, cross-year comparisons, cross-company comparisons, multi-section evidence and calculations.
 
-## Technology
+The benchmark was frozen before retrieval experiments.
 
-- Python 3.11 and uv
-- EdgarTools
-- SEC2MD
-- Hugging Face Tokenizers
-- Semantic Text Splitter
-- BAAI/bge-small-en-v1.5
-- Ruff, pytest and GitHub Actions
+## Retrieval Results
+
+| Configuration | Recall@5 | Recall@10 |
+|---|---:|---:|
+| Dense baseline | 48.53% | 61.76% |
+| Hybrid RRF | 61.76% | 72.06% |
+| Filtered hybrid | 67.65% | 72.06% |
+| Temporal hybrid | 72.06% | 77.94% |
+| Final reranked retrieval | 80.88% | 83.82% |
+
+The final configuration improved Recall@5 by 32.35 percentage points over the dense baseline.
+
+Candidate Recall@50 reached 91.18% before reranking.
+
+Retrieval scores were calculated over answerable development questions. Evidence matching required filing identity, source provenance and supporting content.
+
+A retrospective evidence-span evaluation verified all 69 annotated source locations and reproduced the original recall scores.
+
+These results represented development performance rather than held-out performance.
+
+## Validation and Limitations
+
+- Verified all 60 parsed filings.
+- Retained all 40,602 source element IDs.
+- Verified the 512-token embedding limit.
+- Verified dense and sparse indexing.
+- Executed the final live retrieval pipeline.
+- Passed 100 lightweight and 8 retrieval-runtime tests.
+
+Source coverage did not establish complete semantic preservation of financial tables. Temporal filtering could exclude relevant comparative disclosures from other filing years.
+
+The final CPU smoke test took approximately 30 seconds, with reranking accounting for most of the latency. Production GPU latency remained unverified.
+
+## Repository Structure
+
+| Directory | Purpose |
+|---|---|
+| configs | Corpus and embedding configuration |
+| src | Application implementation |
+| scripts | Processing, indexing and evaluation commands |
+| tests | Lightweight regression tests |
+| environments | Locked embedding and retrieval runtimes |
+| data/benchmark | Development benchmark |
+| data/manifests | Artifact metadata and integrity hashes |
+| results | Primary evaluation results |
+| results/experiments | Archived experimental results |
+
+Raw filings, generated embeddings and processed artifacts were excluded from Git.
 
 ## Local Setup
 
-Python 3.11 and uv were used for the local environment.
+Python 3.11 and uv were used for dependency management.
 
     uv sync --locked
     uv run --locked ruff check .
     uv run --locked pytest -q
 
-Corpus configurations and manifests were retained in Git.
-Raw filings and generated artifacts were excluded.
+The retrieval runtime was isolated from the lightweight development environment.
+
+    uv sync --locked --project environments/retrieval
 
 ## Future Work
 
-The benchmark will contain 40 development questions and
-40 held-out test questions.
-
-Dense, sparse and hybrid retrieval will be evaluated using
-Recall@5 as the primary metric. Reranking and grounded answer
-generation will be evaluated afterward.
-
-Deployment will target Gradio, Hugging Face ZeroGPU and
-Qdrant Cloud, subject to compatibility and resource limits.
-
-## Development Benchmark
-
-A 40-question development benchmark was constructed from
-the frozen corpus of 60 annual filings across 20 companies.
-
-All 40 questions, reference answers and supporting evidence
-underwent multiple rounds of rigorous manual verification
-by the project author. Automated checks validated the
-benchmark schema, evidence references and artifact integrity.
-
-The final set contained 34 answerable and 6 unanswerable
-questions covering narrative, numerical, cross-year,
-cross-company, multi-section and calculation tasks.
-
-The development benchmark was frozen before retrieval
-experiments. Its SHA-256 hash was recorded in the benchmark
-manifest.
-
-### Future evaluation
-
-The held-out benchmark will be constructed after the initial
-dense retrieval evaluation and development benchmark quality
-assessment. It will remain independent of model-specific
-retrieval failures and will not be used for system tuning.
-
-## Dense Embedding and Indexing
-
-Generated 28,185 normalized, 384-dimensional FP32 embeddings
-using BAAI/bge-small-en-v1.5 at a pinned model revision.
-Used a locked Python 3.11.9 environment on a Kaggle Tesla T4 GPU.
-
-Stored all embeddings and complete chunk payloads in Qdrant Cloud
-using cosine similarity, deterministic point IDs, and metadata
-indexes for ticker, fiscal year, and accession.
-
-Verified artifact hashes, chunk-to-vector alignment, remote point
-count, all uploaded point IDs and payloads, sampled stored vectors,
-collection persistence, dense search, and metadata filtering.
-
-Preserved the embedding and indexing manifests in data/manifests.
-Kept the generated vector matrix and processed corpus outside Git.
-
-Reserved sparse vector configuration for future hybrid retrieval.
-Retrieval quality will be evaluated against the development benchmark.
-
-## Dense retrieval baseline
-
-The dense baseline used BAAI/bge-small-en-v1.5 and Qdrant cosine similarity search over 28,185 chunks. All 40 development questions were executed locally using CPU inference, without metadata filtering, query rewriting, or reranking.
-
-| Metric | Result |
-|---|---:|
-| Recall@5 | 48.53% |
-| Recall@10 | 61.76% |
-| MRR@10 | 0.3756 |
-| Complete Evidence@5 | 35.29% |
-| Mean retrieval latency | 355.88 ms |
-
-Retrieval metrics were calculated over 34 answerable questions. Six unanswerable questions were excluded from retrieval scoring.
-
-Evidence matching required the correct filing accession, overlapping source-element IDs, and normalized supporting text within the retrieved chunk. This conservative method could undercount equivalent or fragmented evidence.
-
-Two local executions produced identical retrieval scores.
-
-The baseline was executed with:
-
-    uv sync --locked --project environments/retrieval
-    uv run --locked --project environments/retrieval python scripts/evaluate_dense.py
-
-Qdrant credentials were entered interactively. Aggregate results were saved in results/dense_baseline_v1.json.
+- Implement grounded answer generation and source citations.
+- Evaluate financial reasoning and abstention.
+- Construct and freeze an independent held-out benchmark before final evaluation.
+- Build a Gradio interface.
+- Deploy using Hugging Face and Qdrant Cloud.
+- Complete artifact distribution and fresh-clone reproduction instructions.

@@ -1,3 +1,4 @@
+import argparse
 import hashlib
 import json
 import time
@@ -48,6 +49,86 @@ METADATA = {
 }
 
 
+def configure_version(corpus_version):
+    global CORPUS, EMBEDDINGS, COLLECTION, COUNT
+    global EXPECTED_HASHES, METADATA
+
+    if corpus_version == "v1":
+        return
+
+    require(corpus_version == "v2", "Unsupported corpus version")
+
+    CORPUS = ROOT / "data/processed/corpus_v2"
+    EMBEDDINGS = CORPUS / "dense_embeddings_v2"
+    COLLECTION = "sec_filings_v2"
+
+    chunk_manifest_path = ROOT / "data/manifests/chunks_v2.json"
+    embedding_manifest_path = EMBEDDINGS / "embedding_manifest.json"
+
+    require(
+        sha256(chunk_manifest_path)
+        == "5d54df509370d11e966ff2c8f75c345082899e4f798ed5845c2a591203f9e9a1",
+        "Chunk manifest hash mismatch",
+    )
+
+    require(
+        sha256(embedding_manifest_path)
+        == "06a6cd0504ffe0effa8ed2c1e6f75b9379f97152bc9f12e40df1690b928a59cc",
+        "Embedding manifest hash mismatch",
+    )
+
+    chunks = json.loads(chunk_manifest_path.read_text(encoding="utf-8"))
+
+    embeddings = json.loads(embedding_manifest_path.read_text(encoding="utf-8"))
+
+    require(chunks["version"] == "v2", "Chunk version mismatch")
+    require(embeddings["version"] == "v2", "Embedding version mismatch")
+    require(embeddings["status"] == "validated", "Unvalidated embeddings")
+
+    COUNT = chunks["final_chunks"]
+
+    require(
+        COUNT == embeddings["vector_count"],
+        "Manifest count mismatch",
+    )
+
+    require(
+        embeddings["dimension"] == DIMENSION,
+        "Dimension mismatch",
+    )
+
+    require(
+        embeddings["input_hashes"]["chunks.jsonl"] == chunks["chunks_sha256"],
+        "Embedding corpus mismatch",
+    )
+
+    require(
+        embeddings["input_hashes"]["chunks_v2.json"] == sha256(chunk_manifest_path),
+        "Embedding chunk manifest mismatch",
+    )
+
+    require(
+        embeddings["embedding"] == chunks["embedding"],
+        "Embedding configuration mismatch",
+    )
+
+    EXPECTED_HASHES = {
+        CORPUS / "chunks.jsonl": chunks["chunks_sha256"],
+        embedding_manifest_path: sha256(embedding_manifest_path),
+    }
+
+    for name in ("dense_embeddings.npy", "chunk_ids.jsonl"):
+        EXPECTED_HASHES[EMBEDDINGS / name] = embeddings["artifacts"][name]["sha256"]
+
+    METADATA = {
+        "corpus_version": corpus_version,
+        "embedding_model": embeddings["embedding"]["model_id"],
+        "embedding_revision": embeddings["embedding"]["revision"],
+        "chunks_sha256": chunks["chunks_sha256"],
+        "vectors_sha256": EXPECTED_HASHES[EMBEDDINGS / "dense_embeddings.npy"],
+    }
+
+
 def require(condition, message):
     if not condition:
         raise RuntimeError(message)
@@ -62,7 +143,7 @@ def point_id(chunk_id):
     return str(
         uuid5(
             NAMESPACE_URL,
-            f"sec-filing-intelligence/corpus_v1/{chunk_id}",
+            f"sec-filing-intelligence/{CORPUS.name}/{chunk_id}",
         )
     )
 
@@ -362,12 +443,26 @@ def verify_index(client, vectors):
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--corpus-version", choices=["v1", "v2"], default="v1")
+    args = parser.parse_args()
+
+    configure_version(args.corpus_version)
+    print("Target collection:", COLLECTION)
     vectors = validate_inputs()
     client = connect()
 
     try:
         print("Server:", client.info())
         prepare_collection(client)
+
+        info = client.get_collection(COLLECTION)
+
+        require(
+            "bm25" not in (info.config.params.sparse_vectors or {}),
+            "BM25 already configured; refusing dense re-upload",
+        )
+
         upload(client, vectors)
         verify_index(client, vectors)
     finally:

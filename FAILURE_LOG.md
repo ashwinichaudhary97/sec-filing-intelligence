@@ -1,4 +1,4 @@
-﻿# Failure Log
+# Failure Log
 
 Problems encountered while building and evaluating the RAG
 system, what caused them, and what worked or did not work.
@@ -37,3 +37,24 @@ Header-only tables required separate cell handling.
 The final corpus contained no chunks above the embedding
 token limit. Content coverage screening reported no flags,
 although complete semantic preservation was not established.
+
+
+## Phase 6 - Retrieval
+
+### Sparse indexing timeout
+
+The v2 sparse indexing request timed out near completion.
+Resumable indexing used Qdrant vector-presence filtering to
+identify and upload missing vectors. All 28,211 points were
+subsequently verified.
+
+### Retrieval evidence limitations
+
+Failure analysis identified ranking misses, missing table
+context and overly broad evidence passages. Table-context
+corrections and alternative retrieval configurations did
+not improve the final aggregate recall.
+
+A deterministic evidence-span evaluation reproduced the
+original retrieval scores. The unconfirmed AI-assisted
+score was excluded from reported results.

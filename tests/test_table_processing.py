@@ -119,3 +119,77 @@ def test_nonstandard_table_has_no_groups():
     from sec_filing_intelligence.table_processing import preceding_row_groups
 
     assert preceding_row_groups("Audit narrative.") == {}
+
+
+def test_reporting_period_and_units_survive():
+    from sec_filing_intelligence.table_processing import preceding_row_groups
+
+    table = (
+        "|Metric|Total|\n"
+        "|---|---|\n"
+        "|(Dollars in millions)|2025|\n"
+        "|Allowance|100|\n"
+        "||2024|\n"
+        "|Allowance|90|"
+    )
+
+    groups = preceding_row_groups(table)
+
+    assert "2025" in groups[1]
+    assert "Dollars in millions" in groups[1]
+    assert "2024" in groups[3]
+    assert "2025" not in groups[3]
+    assert "Dollars in millions" in groups[3]
+
+
+def test_cash_flow_subsection_without_colon():
+    from sec_filing_intelligence.table_processing import preceding_row_groups
+
+    table = (
+        "|Metric|2025|\n"
+        "|---|---|\n"
+        "|Other changes in assets and liabilities:||\n"
+        "|Receivables|100|\n"
+        "|Investing Activities||\n"
+        "|Acquisitions|90|\n"
+        "|Financing Activities||\n"
+        "|Borrowings|80|"
+    )
+
+    groups = preceding_row_groups(table)
+
+    assert groups[3] == "Investing Activities"
+    assert groups[5] == "Financing Activities"
+
+
+def test_signature_rows_are_not_column_headers():
+    from sec_filing_intelligence.table_processing import preceding_row_groups
+
+    table = (
+        "|Signature|Title|Name|\n"
+        "|---|---|---|\n"
+        "|||Cesar Conde|\n"
+        "|||Director|\n"
+        "|Signature|Director|Another Person|"
+    )
+
+    assert preceding_row_groups(table) == {}
+
+
+def test_new_period_does_not_inherit_previous_period():
+    from sec_filing_intelligence.table_processing import preceding_row_groups
+
+    table = (
+        "|Metric|Total|\n"
+        "|---|---|\n"
+        "|(Dollars in millions)|2025|\n"
+        "|Allowance|100|\n"
+        "||2024|\n"
+        "|Allowance|90|"
+    )
+
+    groups = preceding_row_groups(table)
+
+    assert "2025" not in groups[2]
+    assert "2024" in groups[3]
+    assert "Dollars in millions" in groups[3]

@@ -67,7 +67,7 @@ def restore_table_context(content: str, context: str) -> str:
 
 
 def preceding_row_groups(table: str) -> dict[int, str]:
-    """Map data-row positions to preceding group-heading candidates."""
+    """Retain reporting-period and subsection context."""
     lines = [line.strip() for line in table.splitlines() if line.strip()]
 
     separators = [
@@ -79,17 +79,65 @@ def preceding_row_groups(table: str) -> dict[int, str]:
 
     groups = {}
     active_group = None
+    active_period = None
+    active_units = None
+
+    period_pattern = re.compile(
+        r"(?:December\s+31,\s*)?(?:19|20)\d{2}",
+        re.IGNORECASE,
+    )
+
+    activity_pattern = re.compile(
+        r"(?:cash flows from\s+)?"
+        r"(?:operating|investing|financing)\s+activities:?",
+        re.IGNORECASE,
+    )
+
+    units_pattern = re.compile(
+        r"\([^)]*\b(?:thousands|millions|billions)\b[^)]*\)",
+        re.IGNORECASE,
+    )
 
     for index, line in enumerate(lines[separators[0] + 1 :]):
         if not line.startswith("|") or not line.endswith("|"):
             return {}
 
         cells = [cell.strip() for cell in line[1:-1].split("|")]
+        first = cells[0]
+        populated = [cell for cell in cells if cell]
 
-        if active_group is not None:
-            groups[index] = active_group
+        periods = [cell for cell in populated if period_pattern.fullmatch(cell)]
+        units = [cell for cell in populated if units_pattern.fullmatch(cell)]
 
-        if cells[0].endswith(":") and len(cells) > 1 and not any(cells[1:]):
-            active_group = cells[0]
+        is_period = bool(periods) and (len(periods) + len(units) == len(populated))
+
+        is_group = (
+            bool(first)
+            and not any(cells[1:])
+            and (first.endswith(":") or activity_pattern.fullmatch(first))
+        )
+
+        context = [
+            value
+            for value in (
+                None if units and is_period else active_units,
+                None if is_period else active_period,
+                None if is_period or is_group else active_group,
+            )
+            if value
+        ]
+
+        if context:
+            groups[index] = "\n".join(context)
+
+        if is_period:
+            active_period = line
+            active_group = None
+
+            if units:
+                active_units = " ".join(units)
+
+        elif is_group:
+            active_group = first
 
     return groups

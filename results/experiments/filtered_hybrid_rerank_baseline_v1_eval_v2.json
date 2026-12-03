@@ -1,0 +1,35 @@
+{
+  "version": "v1",
+  "method": "filtered_hybrid_rerank",
+  "metadata_filtering": true,
+  "evidence_matching": "strict_markdown_normalized_passage",
+  "benchmark_sha256": "a12f39bbf3a67d63e2c1ab85f3a846df89ef7775c37add1d23fd067be9c94a5c",
+  "questions": 40,
+  "answerable": 34,
+  "unanswerable": 6,
+  "top_k": 10,
+  "prefetch_limit": 20,
+  "fusion": "rrf",
+  "metrics": {
+    "recall_at_5": 0.6764705882352942,
+    "recall_at_10": 0.75,
+    "mrr_at_10": 0.6798552754435108,
+    "complete_evidence_at_5": 0.6176470588235294
+  },
+  "mean_latency_ms": {
+    "embedding": 108.01316750585102,
+    "search": 1661.4178174932022,
+    "total": 19162.496074999217,
+    "reranking": 17393.065090000164
+  },
+  "reranker": {
+    "model_id": "BAAI/bge-reranker-base",
+    "revision": "2cfc18c9415c912f9d8155881c133215df768a70",
+    "candidate_limit": 20,
+    "batch_size": 2,
+    "max_sequence_length": 512,
+    "device": "cpu"
+  },
+  "evaluation_version": "v2",
+  "rescored_from": "filtered_hybrid_rerank_baseline_v1"
+}

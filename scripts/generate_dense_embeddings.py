@@ -25,7 +25,6 @@ EXPECTED_HASHES = {
 }
 
 BATCH_SIZE = 32
-EXPECTED_COUNT = 28185
 
 
 def sha256(path: Path) -> str:
@@ -38,17 +37,55 @@ def require(condition: bool, message: str) -> None:
         raise ValueError(message)
 
 
-def load_inputs(input_dir: Path) -> tuple:
-    for filename, expected in EXPECTED_HASHES.items():
+def load_inputs(
+    input_dir: Path,
+    corpus_version: str,
+    manifest_sha256: str | None = None,
+) -> tuple:
+    manifest_name = f"chunks_{corpus_version}.json"
+    manifest_path = input_dir / manifest_name
+
+    if corpus_version == "v1":
+        expected_hashes = EXPECTED_HASHES.copy()
+    else:
+        require(bool(manifest_sha256), "Manifest hash required for v2")
+
+        require(
+            sha256(manifest_path) == manifest_sha256,
+            "Chunk manifest hash mismatch",
+        )
+
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+
+        expected_hashes = {
+            "chunks.jsonl": manifest["chunks_sha256"],
+            manifest_name: manifest_sha256,
+            "embedding.toml": EXPECTED_HASHES["embedding.toml"],
+        }
+
+    for filename, expected in expected_hashes.items():
         require(
             sha256(input_dir / filename) == expected,
             f"Input hash mismatch: {filename}",
         )
 
-    manifest = json.loads((input_dir / "chunks_v1.json").read_text(encoding="utf-8"))
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     config = tomllib.loads((input_dir / "embedding.toml").read_text(encoding="utf-8"))
 
-    require(manifest["status"] == "frozen", "Corpus is not frozen")
+    require(
+        manifest["version"] == corpus_version,
+        "Corpus version mismatch",
+    )
+
+    require(
+        manifest["status"]
+        in {
+            "frozen",
+            "rebuilt_pending_retrieval_evaluation",
+        },
+        "Unexpected corpus status",
+    )
+
     require(config == manifest["embedding"], "Configuration mismatch")
     require(config["normalize_embeddings"] is True, "Normalization disabled")
 
@@ -56,12 +93,11 @@ def load_inputs(input_dir: Path) -> tuple:
         records = [json.loads(line) for line in file]
 
     require(
-        len(records) == manifest["final_chunks"] == EXPECTED_COUNT,
+        len(records) == manifest["final_chunks"] and len(records) > 0,
         "Unexpected chunk count",
     )
 
     ids = [record["chunk_id"] for record in records]
-
     require(len(ids) == len(set(ids)), "Duplicate chunk IDs")
 
     for record in records:
@@ -71,8 +107,8 @@ def load_inputs(input_dir: Path) -> tuple:
             f"Invalid token count: {record['chunk_id']}",
         )
 
-    print("Frozen input validation: PASS")
-    return records, config
+    print(f"Corpus {corpus_version} input validation: PASS")
+    return records, config, expected_hashes
 
 
 def validate_tokenization(model, records: list, max_tokens: int) -> None:
@@ -115,7 +151,12 @@ def validate_vectors(vectors, count: int, dimension: int):
     return norms
 
 
-def generate(input_dir: Path, output_dir: Path) -> None:
+def generate(
+    input_dir: Path,
+    output_dir: Path,
+    corpus_version: str = "v1",
+    manifest_sha256: str | None = None,
+) -> None:
     require(
         platform.python_version() == "3.11.9",
         "Unexpected Python version",
@@ -123,7 +164,9 @@ def generate(input_dir: Path, output_dir: Path) -> None:
     require(torch.cuda.is_available(), "CUDA unavailable")
     require(not output_dir.exists(), "Output already exists")
 
-    records, config = load_inputs(input_dir)
+    records, config, expected_hashes = load_inputs(
+        input_dir, corpus_version, manifest_sha256
+    )
 
     model = SentenceTransformer(
         config["model_id"],
@@ -263,9 +306,9 @@ def generate(input_dir: Path, output_dir: Path) -> None:
         )
 
         manifest = {
-            "version": "v1",
+            "version": corpus_version,
             "status": "validated",
-            "input_hashes": EXPECTED_HASHES,
+            "input_hashes": expected_hashes,
             "script_sha256": sha256(Path(__file__)),
             "environment_lock_sha256": sha256(lock_path),
             "embedding": config,
@@ -337,12 +380,19 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--input-dir", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--corpus-version", choices=["v1", "v2"], default="v1")
+    parser.add_argument("--manifest-sha256")
     args = parser.parse_args()
 
     print("========== START: DENSE EMBEDDING GENERATION ==========")
 
     try:
-        generate(args.input_dir, args.output_dir)
+        generate(
+            args.input_dir,
+            args.output_dir,
+            args.corpus_version,
+            args.manifest_sha256,
+        )
     finally:
         print("========== END: DENSE EMBEDDING GENERATION ==========")
 

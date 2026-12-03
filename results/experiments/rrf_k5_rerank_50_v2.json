@@ -1,0 +1,29 @@
+{
+  "method": "temporal_hybrid_rerank",
+  "corpus_version": "v2",
+  "candidate_depth": 50,
+  "prefetch_limit": 50,
+  "evaluation_version": "v2",
+  "evidence_matching": "strict_markdown_normalized_passage",
+  "benchmark_sha256": "a12f39bbf3a67d63e2c1ab85f3a846df89ef7775c37add1d23fd067be9c94a5c",
+  "candidates_sha256": "7b65d4654ba0284c604167a735a9a9a0fa5f51a2e81d62d568747ec94f4d034f",
+  "answerable_questions": 34,
+  "reranker": {
+    "model_id": "BAAI/bge-reranker-base",
+    "revision": "2cfc18c9415c912f9d8155881c133215df768a70",
+    "device": "cuda",
+    "gpu": "Tesla T4",
+    "precision": "float32",
+    "batch_size": 16,
+    "max_sequence_length": 512
+  },
+  "metrics": {
+    "recall_at_5": 0.8088235294117647,
+    "recall_at_10": 0.8382352941176471,
+    "mrr_at_10": 0.7303921568627451,
+    "complete_evidence_at_5": 0.7647058823529411
+  },
+  "mean_shared_scoring_ms": 1188.2696103823691,
+  "peak_gpu_memory_mib": 1338.732421875,
+  "latency_note": "Both depths reused the same scoring pass over the full candidate pool. Depth-specific latency was not measured."
+}

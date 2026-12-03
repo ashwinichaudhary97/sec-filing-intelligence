@@ -1,0 +1,23 @@
+{
+  "corpus_version": "v2",
+  "model_id": "BAAI/bge-small-en-v1.5",
+  "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+  "chunks_sha256": "d566ed0247d1cd4352301a9f5cd29bdc4fdfd39ae2835a0e76a56b8267f31c5f",
+  "benchmark_sha256": "a12f39bbf3a67d63e2c1ab85f3a846df89ef7775c37add1d23fd067be9c94a5c",
+  "vectors_sha256": "67f18b4832dee19bbcc1dc467fb256a1302852eef9c85be6803f35088231c037",
+  "answerable_questions": 34,
+  "evidence_units": 51,
+  "temporal_filters": true,
+  "search_method": "exact_cosine",
+  "metrics": {
+    "recall_at_5": 0.6323529411764706,
+    "complete_evidence_at_5": 0.5294117647058824,
+    "recall_at_10": 0.7794117647058824,
+    "complete_evidence_at_10": 0.6470588235294118,
+    "recall_at_20": 0.8235294117647058,
+    "complete_evidence_at_20": 0.7058823529411765,
+    "recall_at_50": 0.8676470588235294,
+    "complete_evidence_at_50": 0.7941176470588235
+  },
+  "mean_latency_ms": 21.36833555886476
+}

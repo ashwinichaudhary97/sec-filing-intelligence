@@ -4,7 +4,7 @@ import unicodedata
 
 def normalize(text):
     text = unicodedata.normalize("NFKC", text).casefold()
-    return re.sub(r"\s+", " ", text).strip()
+    return re.sub(r" *\| *", "|", re.sub(r"\s+", " ", text).strip())
 
 
 def supports_location(payload, location):

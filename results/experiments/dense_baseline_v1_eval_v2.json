@@ -1,0 +1,23 @@
+{
+  "version": "v1",
+  "method": "dense",
+  "evidence_matching": "strict_markdown_normalized_passage",
+  "benchmark_sha256": "a12f39bbf3a67d63e2c1ab85f3a846df89ef7775c37add1d23fd067be9c94a5c",
+  "questions": 40,
+  "answerable": 34,
+  "unanswerable": 6,
+  "top_k": 10,
+  "metrics": {
+    "recall_at_5": 0.4852941176470588,
+    "recall_at_10": 0.6176470588235294,
+    "mrr_at_10": 0.37560690943043884,
+    "complete_evidence_at_5": 0.35294117647058826
+  },
+  "mean_latency_ms": {
+    "embedding": 47.55057001020759,
+    "search": 308.33099247538485,
+    "total": 355.88156248559244
+  },
+  "evaluation_version": "v2",
+  "rescored_from": "dense_baseline_v1"
+}

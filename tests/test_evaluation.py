@@ -117,3 +117,23 @@ def test_no_matching_evidence():
 
 def test_unanswerable_excluded():
     assert evaluate_question({"answerable": False}, []) is None
+
+
+def test_markdown_table_spacing():
+    from sec_filing_intelligence.evaluation import normalize
+
+    gold = "| Revenue | 1,250 | (300) |"
+    chunk = "|Revenue|1,250|(300)|"
+
+    assert normalize(gold) == normalize(chunk)
+
+
+def test_table_values_and_signs_preserved():
+    from sec_filing_intelligence.evaluation import normalize
+
+    original = normalize("| Revenue | 1,250 | (300) |")
+
+    assert original != normalize("|Revenue|1,250|300|")
+    assert original != normalize("|Revenue|1,251|(300)|")
+    assert original != normalize("|Revenue|(300)|1,250|")
+    assert original != normalize("|Revenue|1,250||(300)|")

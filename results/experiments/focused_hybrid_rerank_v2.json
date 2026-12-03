@@ -1,0 +1,28 @@
+{
+  "method": "focused_hybrid_rerank",
+  "corpus_version": "v2",
+  "evaluation_version": "v2",
+  "evidence_matching": "strict_markdown_normalized_passage",
+  "candidate_limit": 50,
+  "selection": "round_robin_across_scopes",
+  "benchmark_sha256": "a12f39bbf3a67d63e2c1ab85f3a846df89ef7775c37add1d23fd067be9c94a5c",
+  "candidates_sha256": "735f1eafbca1fb1d4eddcd342ceeb975d6da26f6096720669793db9514d53c09",
+  "answerable_questions": 34,
+  "multi_scope_questions": 10,
+  "reranker": {
+    "model_id": "BAAI/bge-reranker-base",
+    "revision": "2cfc18c9415c912f9d8155881c133215df768a70",
+    "device": "cuda",
+    "precision": "float32",
+    "batch_size": 16,
+    "max_sequence_length": 512
+  },
+  "metrics": {
+    "recall_at_5": 0.8088235294117647,
+    "recall_at_10": 0.8382352941176471,
+    "mrr_at_10": 0.7622549019607843,
+    "complete_evidence_at_5": 0.7352941176470589
+  },
+  "mean_reranking_ms": 1203.1804876470628,
+  "peak_gpu_memory_mib": 1338.73193359375
+}

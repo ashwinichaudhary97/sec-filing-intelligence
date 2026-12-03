@@ -1,0 +1,26 @@
+{
+  "method": "temporal_hybrid",
+  "evaluation_version": "v2",
+  "evidence_matching": "strict_markdown_normalized_passage",
+  "benchmark_sha256": "a12f39bbf3a67d63e2c1ab85f3a846df89ef7775c37add1d23fd067be9c94a5c",
+  "answerable_questions": 34,
+  "prefetch_limit": 50,
+  "candidate_limit": 50,
+  "metrics": {
+    "recall_at_5": 0.7205882352941176,
+    "complete_at_5": 0.6470588235294118,
+    "recall_at_10": 0.7794117647058824,
+    "complete_at_10": 0.7058823529411765,
+    "recall_at_20": 0.8676470588235294,
+    "complete_at_20": 0.7941176470588235,
+    "recall_at_50": 0.9117647058823529,
+    "complete_at_50": 0.8823529411764706
+  },
+  "mean_latency_ms": {
+    "embedding": 38.307464715805565,
+    "search": 217.23881177604198,
+    "total": 255.54627649184755
+  },
+  "total_evidence_units": 51,
+  "unretrieved_evidence_units": 4
+}

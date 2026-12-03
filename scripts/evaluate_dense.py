@@ -1,3 +1,4 @@
+import argparse
 import hashlib
 import json
 import statistics
@@ -11,10 +12,44 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from sec_filing_intelligence.benchmark import load_benchmark  # noqa: E402
 from sec_filing_intelligence.evaluation import evaluate_question  # noqa: E402
-from sec_filing_intelligence.retrieval import DenseRetriever  # noqa: E402
+from sec_filing_intelligence.retrieval import DenseRetriever, HybridRetriever  # noqa: E402
 
 
 def main():
+    from sec_filing_intelligence.retrieval import (
+        BalancedHybridRetriever,
+        FilteredHybridRetriever,
+        FilteredRerankedRetriever,
+        RerankedRetriever,
+        TemporalHybridRetriever,
+    )
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--method",
+        choices=[
+            "dense",
+            "hybrid",
+            "hybrid_rerank",
+            "filtered_hybrid",
+            "filtered_hybrid_rerank",
+            "temporal_hybrid",
+            "balanced_hybrid",
+        ],
+        default="dense",
+    )
+    args = parser.parse_args()
+    method = args.method
+
+    retriever_class = {
+        "dense": DenseRetriever,
+        "hybrid": HybridRetriever,
+        "hybrid_rerank": RerankedRetriever,
+        "filtered_hybrid": FilteredHybridRetriever,
+        "filtered_hybrid_rerank": FilteredRerankedRetriever,
+        "temporal_hybrid": TemporalHybridRetriever,
+        "balanced_hybrid": BalancedHybridRetriever,
+    }[method]
     benchmark = ROOT / "data/benchmark/dev.jsonl"
 
     expected_hash = "a12f39bbf3a67d63e2c1ab85f3a846df89ef7775c37add1d23fd067be9c94a5c"
@@ -46,7 +81,7 @@ def main():
     if not key.strip():
         raise ValueError("API key cannot be empty")
 
-    retriever = DenseRetriever(
+    retriever = retriever_class(
         url,
         key,
         ROOT / "configs/embedding.toml",
@@ -62,6 +97,25 @@ def main():
 
         for index, question in enumerate(questions, start=1):
             response = retriever.retrieve(question["question"], limit=10)
+            if hasattr(retriever, "scope_extractor"):
+                scope = retriever.scope_extractor(question["question"])
+
+                for result in response["results"]:
+                    payload = result["payload"]
+
+                    if scope.tickers and payload["ticker"] not in scope.tickers:
+                        raise RuntimeError("Company filter violation")
+
+                    if (
+                        scope.fiscal_years
+                        and payload["fiscal_year"] not in scope.fiscal_years
+                    ):
+                        raise RuntimeError("Filing-year filter violation")
+
+                response["retrieval_scope"] = {
+                    "tickers": list(scope.tickers),
+                    "fiscal_years": list(scope.fiscal_years),
+                }
 
             metrics = evaluate_question(question, response["results"])
 
@@ -95,13 +149,19 @@ def main():
 
     summary = {
         "version": "v1",
-        "method": "dense",
-        "evidence_matching": "strict_normalized_passage",
+        "method": method,
+        "metadata_filtering": hasattr(retriever, "scope_extractor"),
+        "temporal_filtering": method in {"temporal_hybrid", "balanced_hybrid"},
+        "balanced_retrieval": method == "balanced_hybrid",
+        "evaluation_version": "v2",
+        "evidence_matching": "strict_markdown_normalized_passage",
         "benchmark_sha256": actual_hash,
         "questions": len(rows),
         "answerable": len(scored),
         "unanswerable": len(rows) - len(scored),
         "top_k": 10,
+        "prefetch_limit": 20 if method != "dense" else None,
+        "fusion": "rrf" if method != "dense" else None,
         "metrics": {
             metric: statistics.mean(row[metric] for row in scored)
             for metric in [
@@ -117,10 +177,24 @@ def main():
         },
     }
 
+    if method in {"hybrid_rerank", "filtered_hybrid_rerank"}:
+        summary["reranker"] = {
+            "model_id": retriever.MODEL_ID,
+            "revision": retriever.reranker_revision,
+            "candidate_limit": retriever.CANDIDATE_LIMIT,
+            "batch_size": retriever.BATCH_SIZE,
+            "max_sequence_length": 512,
+            "device": "cpu",
+        }
+
+        summary["mean_latency_ms"]["reranking"] = statistics.mean(
+            row["latency_ms"]["reranking"] for row in rows
+        )
+
     output = ROOT / "results"
     output.mkdir(exist_ok=True)
 
-    (output / "dense_baseline_v1.json").write_text(
+    (output / f"{method}_baseline_v1.json").write_text(
         json.dumps(summary, indent=2) + "\n",
         encoding="utf-8",
     )
@@ -128,7 +202,7 @@ def main():
     details = ROOT / "data/processed/evaluation"
     details.mkdir(parents=True, exist_ok=True)
 
-    with (details / "dense_baseline_v1.jsonl").open(
+    with (details / f"{method}_baseline_v1.jsonl").open(
         "w", encoding="utf-8", newline="\n"
     ) as handle:
         for row in rows:
@@ -136,7 +210,7 @@ def main():
 
     print("\n========== BASELINE RESULTS ==========")
     print(json.dumps(summary, indent=2))
-    print("\nSaved: results/dense_baseline_v1.json")
+    print(f"\nSaved: results/{method}_baseline_v1.json")
 
 
 if __name__ == "__main__":

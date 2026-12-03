@@ -1,6 +1,6 @@
 # Project Progress
 
-Last updated: 2026-12-02
+Last updated: 2026-12-04
 
 ## Development Rules
 
@@ -22,8 +22,8 @@ Last updated: 2026-12-02
 - [x] Phase 1: SEC2MD exploration
 - [x] Phase 2: Corpus preparation
 - [ ] Phase 3: Benchmark construction
-- [ ] Phase 4: Embedding and indexing
-- [ ] Phase 5: Baseline retrieval
+- [x] Phase 4: Embedding and indexing
+- [x] Phase 5: Baseline retrieval
 - [ ] Phase 6: Advanced retrieval
 - [ ] Phase 7: Generation and citations
 - [ ] Phase 8: Financial reasoning
@@ -100,4 +100,24 @@ Next: Phase 5 - Baseline Dense Retrieval.
 - Repeated the benchmark and obtained identical retrieval scores.
 - Added evaluator regression tests and preserved baseline results.
 
-Next: End-to-end answer generation with source citations.
+
+
+
+## Phase 6 - Advanced retrieval
+
+- Implemented BM25, hybrid retrieval and metadata filtering.
+- Evaluated reranking and candidate depth.
+- Audited retrieval failures and financial table context.
+- Rebuilt and indexed the v2 chunk corpus.
+- Compared embedding models, focused queries and RRF settings.
+- Retained BGE-small and default RRF.
+- Obtained Recall@5 of 80.88% and Recall@10 of 83.82%.
+- Reproduced recall through deterministic evidence-span evaluation.
+- Implemented and smoke-tested the final live retriever.
+- Passed 108 tests across both environments.
+- Consolidated experimental results.
+
+Local implementation and validation were completed.
+Repository CI verification remained pending.
+
+Next: Phase 7 - Generation and citations.

@@ -1,0 +1,804 @@
+{
+  "scope_coverage": {
+    "All questions": {
+      "questions": 40,
+      "company_filters": 39,
+      "year_filters": 0,
+      "both_filters": 0,
+      "no_filters": 1
+    },
+    "Answerable questions": {
+      "questions": 34,
+      "company_filters": 34,
+      "year_filters": 0,
+      "both_filters": 0,
+      "no_filters": 0
+    }
+  },
+  "category_recall_at_5": {
+    "calculation": {
+      "dense": 0.16666666666666666,
+      "hybrid": 0.5,
+      "hybrid_rerank": 0.6666666666666666,
+      "filtered_hybrid": 0.6666666666666666,
+      "filtered_hybrid_rerank": 0.6666666666666666
+    },
+    "cross_company": {
+      "dense": 0.3,
+      "hybrid": 0.4,
+      "hybrid_rerank": 0.4,
+      "filtered_hybrid": 0.4,
+      "filtered_hybrid_rerank": 0.4
+    },
+    "cross_year": {
+      "dense": 0.6,
+      "hybrid": 0.6,
+      "hybrid_rerank": 0.6,
+      "filtered_hybrid": 0.6,
+      "filtered_hybrid_rerank": 0.6
+    },
+    "multi_section": {
+      "dense": 0.25,
+      "hybrid": 0.5,
+      "hybrid_rerank": 0.875,
+      "filtered_hybrid": 0.625,
+      "filtered_hybrid_rerank": 0.875
+    },
+    "single_source_narrative": {
+      "dense": 0.6666666666666666,
+      "hybrid": 0.7777777777777778,
+      "hybrid_rerank": 0.7777777777777778,
+      "filtered_hybrid": 0.8888888888888888,
+      "filtered_hybrid_rerank": 0.7777777777777778
+    },
+    "single_source_numerical": {
+      "dense": 0.5625,
+      "hybrid": 0.6875,
+      "hybrid_rerank": 0.6875,
+      "filtered_hybrid": 0.6875,
+      "filtered_hybrid_rerank": 0.6875
+    }
+  },
+  "filtering_impact": {
+    "filtered_hybrid": {
+      "improved": [
+        "DEV_003",
+        "DEV_006",
+        "DEV_013"
+      ],
+      "regressed": [],
+      "unchanged": [
+        "DEV_001",
+        "DEV_002",
+        "DEV_004",
+        "DEV_005",
+        "DEV_007",
+        "DEV_008",
+        "DEV_009",
+        "DEV_010",
+        "DEV_011",
+        "DEV_012",
+        "DEV_014",
+        "DEV_015",
+        "DEV_016",
+        "DEV_017",
+        "DEV_018",
+        "DEV_019",
+        "DEV_020",
+        "DEV_021",
+        "DEV_022",
+        "DEV_023",
+        "DEV_024",
+        "DEV_025",
+        "DEV_026",
+        "DEV_027",
+        "DEV_028",
+        "DEV_029",
+        "DEV_030",
+        "DEV_037",
+        "DEV_038",
+        "DEV_039",
+        "DEV_040"
+      ]
+    },
+    "filtered_hybrid_rerank": {
+      "improved": [],
+      "regressed": [],
+      "unchanged": [
+        "DEV_001",
+        "DEV_002",
+        "DEV_003",
+        "DEV_004",
+        "DEV_005",
+        "DEV_006",
+        "DEV_007",
+        "DEV_008",
+        "DEV_009",
+        "DEV_010",
+        "DEV_011",
+        "DEV_012",
+        "DEV_013",
+        "DEV_014",
+        "DEV_015",
+        "DEV_016",
+        "DEV_017",
+        "DEV_018",
+        "DEV_019",
+        "DEV_020",
+        "DEV_021",
+        "DEV_022",
+        "DEV_023",
+        "DEV_024",
+        "DEV_025",
+        "DEV_026",
+        "DEV_027",
+        "DEV_028",
+        "DEV_029",
+        "DEV_030",
+        "DEV_037",
+        "DEV_038",
+        "DEV_039",
+        "DEV_040"
+      ]
+    }
+  },
+  "total_evidence_units": 51,
+  "available_evidence_units": 47,
+  "unavailable_evidence_units": [
+    [
+      "DEV_010",
+      "U1"
+    ],
+    [
+      "DEV_022",
+      "U1"
+    ],
+    [
+      "DEV_027",
+      "U1"
+    ],
+    [
+      "DEV_037",
+      "U1"
+    ]
+  ],
+  "excluded_by_scope": [],
+  "evidence_availability": {
+    "DEV_001": {
+      "U1": {
+        "matching_chunks": 1,
+        "eligible_chunks": 1
+      }
+    },
+    "DEV_002": {
+      "U1": {
+        "matching_chunks": 3,
+        "eligible_chunks": 3
+      }
+    },
+    "DEV_003": {
+      "U1": {
+        "matching_chunks": 1,
+        "eligible_chunks": 1
+      }
+    },
+    "DEV_004": {
+      "U1": {
+        "matching_chunks": 2,
+        "eligible_chunks": 2
+      },
+      "U2": {
+        "matching_chunks": 1,
+        "eligible_chunks": 1
+      }
+    },
+    "DEV_005": {
+      "U1": {
+        "matching_chunks": 2,
+        "eligible_chunks": 2
+      }
+    },
+    "DEV_006": {
+      "U1": {
+        "matching_chunks": 2,
+        "eligible_chunks": 2
+      },
+      "U2": {
+        "matching_chunks": 2,
+        "eligible_chunks": 2
+      }
+    },
+    "DEV_007": {
+      "U1": {
+        "matching_chunks": 1,
+        "eligible_chunks": 1
+      }
+    },
+    "DEV_008": {
+      "U1": {
+        "matching_chunks": 1,
+        "eligible_chunks": 1
+      }
+    },
+    "DEV_009": {
+      "U1": {
+        "matching_chunks": 2,
+        "eligible_chunks": 2
+      }
+    },
+    "DEV_010": {
+      "U1": {
+        "matching_chunks": 0,
+        "eligible_chunks": 0
+      }
+    },
+    "DEV_011": {
+      "U1": {
+        "matching_chunks": 1,
+        "eligible_chunks": 1
+      }
+    },
+    "DEV_012": {
+      "U1": {
+        "matching_chunks": 1,
+        "eligible_chunks": 1
+      },
+      "U2": {
+        "matching_chunks": 1,
+        "eligible_chunks": 1
+      }
+    },
+    "DEV_013": {
+      "U1": {
+        "matching_chunks": 1,
+        "eligible_chunks": 1
+      },
+      "U2": {
+        "matching_chunks": 1,
+        "eligible_chunks": 1
+      }
+    },
+    "DEV_014": {
+      "U1": {
+        "matching_chunks": 1,
+        "eligible_chunks": 1
+      }
+    },
+    "DEV_015": {
+      "U1": {
+        "matching_chunks": 2,
+        "eligible_chunks": 2
+      },
+      "U2": {
+        "matching_chunks": 2,
+        "eligible_chunks": 2
+      }
+    },
+    "DEV_016": {
+      "U1": {
+        "matching_chunks": 1,
+        "eligible_chunks": 1
+      },
+      "U2": {
+        "matching_chunks": 1,
+        "eligible_chunks": 1
+      }
+    },
+    "DEV_017": {
+      "U1": {
+        "matching_chunks": 1,
+        "eligible_chunks": 1
+      },
+      "U2": {
+        "matching_chunks": 1,
+        "eligible_chunks": 1
+      }
+    },
+    "DEV_018": {
+      "U1": {
+        "matching_chunks": 1,
+        "eligible_chunks": 1
+      },
+      "U2": {
+        "matching_chunks": 1,
+        "eligible_chunks": 1
+      }
+    },
+    "DEV_019": {
+      "U1": {
+        "matching_chunks": 2,
+        "eligible_chunks": 2
+      },
+      "U2": {
+        "matching_chunks": 2,
+        "eligible_chunks": 2
+      }
+    },
+    "DEV_020": {
+      "U1": {
+        "matching_chunks": 1,
+        "eligible_chunks": 1
+      },
+      "U2": {
+        "matching_chunks": 2,
+        "eligible_chunks": 2
+      }
+    },
+    "DEV_021": {
+      "U1": {
+        "matching_chunks": 1,
+        "eligible_chunks": 1
+      },
+      "U2": {
+        "matching_chunks": 1,
+        "eligible_chunks": 1
+      }
+    },
+    "DEV_022": {
+      "U1": {
+        "matching_chunks": 0,
+        "eligible_chunks": 0
+      },
+      "U2": {
+        "matching_chunks": 1,
+        "eligible_chunks": 1
+      }
+    },
+    "DEV_023": {
+      "U1": {
+        "matching_chunks": 1,
+        "eligible_chunks": 1
+      },
+      "U2": {
+        "matching_chunks": 1,
+        "eligible_chunks": 1
+      }
+    },
+    "DEV_024": {
+      "U1": {
+        "matching_chunks": 2,
+        "eligible_chunks": 2
+      },
+      "U2": {
+        "matching_chunks": 1,
+        "eligible_chunks": 1
+      }
+    },
+    "DEV_025": {
+      "U1": {
+        "matching_chunks": 1,
+        "eligible_chunks": 1
+      },
+      "U2": {
+        "matching_chunks": 1,
+        "eligible_chunks": 1
+      }
+    },
+    "DEV_026": {
+      "U1": {
+        "matching_chunks": 1,
+        "eligible_chunks": 1
+      },
+      "U2": {
+        "matching_chunks": 1,
+        "eligible_chunks": 1
+      }
+    },
+    "DEV_027": {
+      "U1": {
+        "matching_chunks": 0,
+        "eligible_chunks": 0
+      },
+      "U2": {
+        "matching_chunks": 1,
+        "eligible_chunks": 1
+      }
+    },
+    "DEV_028": {
+      "U1": {
+        "matching_chunks": 1,
+        "eligible_chunks": 1
+      }
+    },
+    "DEV_029": {
+      "U1": {
+        "matching_chunks": 1,
+        "eligible_chunks": 1
+      }
+    },
+    "DEV_030": {
+      "U1": {
+        "matching_chunks": 1,
+        "eligible_chunks": 1
+      }
+    },
+    "DEV_037": {
+      "U1": {
+        "matching_chunks": 0,
+        "eligible_chunks": 0
+      }
+    },
+    "DEV_038": {
+      "U1": {
+        "matching_chunks": 2,
+        "eligible_chunks": 2
+      }
+    },
+    "DEV_039": {
+      "U1": {
+        "matching_chunks": 1,
+        "eligible_chunks": 1
+      }
+    },
+    "DEV_040": {
+      "U1": {
+        "matching_chunks": 1,
+        "eligible_chunks": 1
+      }
+    }
+  },
+  "remaining_failures": [
+    {
+      "question_id": "DEV_004",
+      "question": "How did the proportion of Walmart’s U.S. workforce employed full-time change from FY2023 to FY2025?",
+      "category": "cross_year",
+      "tickers": [
+        "WMT"
+      ],
+      "fiscal_years": [],
+      "recall_at_5": {
+        "dense": 0.5,
+        "hybrid": 0.5,
+        "hybrid_rerank": 0.5,
+        "filtered_hybrid": 0.5,
+        "filtered_hybrid_rerank": 0.5
+      },
+      "recall_at_10": 0.5,
+      "matched_evidence_ranks": {
+        "U1": 1
+      },
+      "evidence_availability": {
+        "U1": {
+          "matching_chunks": 2,
+          "eligible_chunks": 2
+        },
+        "U2": {
+          "matching_chunks": 1,
+          "eligible_chunks": 1
+        }
+      }
+    },
+    {
+      "question_id": "DEV_010",
+      "question": "What percentage of Bank of America’s total allowance for credit losses at the end of FY2025 was attributable to the reserve for unfunded lending commitments? Round to two decimal places.",
+      "category": "calculation",
+      "tickers": [
+        "BAC"
+      ],
+      "fiscal_years": [],
+      "recall_at_5": {
+        "dense": 0.0,
+        "hybrid": 0.0,
+        "hybrid_rerank": 0.0,
+        "filtered_hybrid": 0.0,
+        "filtered_hybrid_rerank": 0.0
+      },
+      "recall_at_10": 0.0,
+      "matched_evidence_ranks": {},
+      "evidence_availability": {
+        "U1": {
+          "matching_chunks": 0,
+          "eligible_chunks": 0
+        }
+      }
+    },
+    {
+      "question_id": "DEV_014",
+      "question": "What was the primary reason for Procter & Gamble’s FY2023 cash outflow from other net operating assets and liabilities, and what was the reported amount of that outflow?",
+      "category": "single_source_numerical",
+      "tickers": [
+        "PG"
+      ],
+      "fiscal_years": [],
+      "recall_at_5": {
+        "dense": 0.0,
+        "hybrid": 0.0,
+        "hybrid_rerank": 0.0,
+        "filtered_hybrid": 0.0,
+        "filtered_hybrid_rerank": 0.0
+      },
+      "recall_at_10": 0.0,
+      "matched_evidence_ranks": {},
+      "evidence_availability": {
+        "U1": {
+          "matching_chunks": 1,
+          "eligible_chunks": 1
+        }
+      }
+    },
+    {
+      "question_id": "DEV_015",
+      "question": "What were Morgan Stanley’s capital buffer requirements under the Standardized and Advanced Approaches at the end of FY2024, and what restrictions could result from failing to maintain the required capital buffers?",
+      "category": "single_source_numerical",
+      "tickers": [
+        "MS"
+      ],
+      "fiscal_years": [],
+      "recall_at_5": {
+        "dense": 0.5,
+        "hybrid": 0.5,
+        "hybrid_rerank": 0.5,
+        "filtered_hybrid": 0.5,
+        "filtered_hybrid_rerank": 0.5
+      },
+      "recall_at_10": 1.0,
+      "matched_evidence_ranks": {
+        "U1": 8,
+        "U2": 1
+      },
+      "evidence_availability": {
+        "U1": {
+          "matching_chunks": 2,
+          "eligible_chunks": 2
+        },
+        "U2": {
+          "matching_chunks": 2,
+          "eligible_chunks": 2
+        }
+      }
+    },
+    {
+      "question_id": "DEV_018",
+      "question": "Which company reported higher total stock-based compensation expense in FY2024, Amazon or Oracle, and what were their respective amounts in millions of dollars?",
+      "category": "cross_company",
+      "tickers": [
+        "AMZN",
+        "ORCL"
+      ],
+      "fiscal_years": [],
+      "recall_at_5": {
+        "dense": 0.5,
+        "hybrid": 0.5,
+        "hybrid_rerank": 0.0,
+        "filtered_hybrid": 0.5,
+        "filtered_hybrid_rerank": 0.0
+      },
+      "recall_at_10": 0.5,
+      "matched_evidence_ranks": {
+        "U2": 9
+      },
+      "evidence_availability": {
+        "U1": {
+          "matching_chunks": 1,
+          "eligible_chunks": 1
+        },
+        "U2": {
+          "matching_chunks": 1,
+          "eligible_chunks": 1
+        }
+      }
+    },
+    {
+      "question_id": "DEV_019",
+      "question": "How did Procter & Gamble’s international manufacturing footprint change between FY2023 and FY2025, and did its U.S. manufacturing footprint change over the same period?",
+      "category": "cross_year",
+      "tickers": [
+        "PG"
+      ],
+      "fiscal_years": [],
+      "recall_at_5": {
+        "dense": 0.5,
+        "hybrid": 0.5,
+        "hybrid_rerank": 0.0,
+        "filtered_hybrid": 0.5,
+        "filtered_hybrid_rerank": 0.0
+      },
+      "recall_at_10": 0.5,
+      "matched_evidence_ranks": {
+        "U1": 9
+      },
+      "evidence_availability": {
+        "U1": {
+          "matching_chunks": 2,
+          "eligible_chunks": 2
+        },
+        "U2": {
+          "matching_chunks": 2,
+          "eligible_chunks": 2
+        }
+      }
+    },
+    {
+      "question_id": "DEV_022",
+      "question": "At the end of FY2024, which of Bank of America and Goldman Sachs reported higher common equity tier 1 (CET1) capital ratios under both the Standardized and Advanced approaches, and what were the ratios for each company?",
+      "category": "cross_company",
+      "tickers": [
+        "BAC",
+        "GS"
+      ],
+      "fiscal_years": [],
+      "recall_at_5": {
+        "dense": 0.0,
+        "hybrid": 0.0,
+        "hybrid_rerank": 0.0,
+        "filtered_hybrid": 0.0,
+        "filtered_hybrid_rerank": 0.0
+      },
+      "recall_at_10": 0.0,
+      "matched_evidence_ranks": {},
+      "evidence_availability": {
+        "U1": {
+          "matching_chunks": 0,
+          "eligible_chunks": 0
+        },
+        "U2": {
+          "matching_chunks": 1,
+          "eligible_chunks": 1
+        }
+      }
+    },
+    {
+      "question_id": "DEV_024",
+      "question": "What impact did Microsoft expect its cloud and AI infrastructure and device investments to have on operating costs and margins, and how much did it report in additional leases that had not yet commenced at the end of FY2025?",
+      "category": "multi_section",
+      "tickers": [
+        "MSFT"
+      ],
+      "fiscal_years": [],
+      "recall_at_5": {
+        "dense": 0.0,
+        "hybrid": 0.5,
+        "hybrid_rerank": 0.5,
+        "filtered_hybrid": 0.5,
+        "filtered_hybrid_rerank": 0.5
+      },
+      "recall_at_10": 0.5,
+      "matched_evidence_ranks": {
+        "U1": 1
+      },
+      "evidence_availability": {
+        "U1": {
+          "matching_chunks": 2,
+          "eligible_chunks": 2
+        },
+        "U2": {
+          "matching_chunks": 1,
+          "eligible_chunks": 1
+        }
+      }
+    },
+    {
+      "question_id": "DEV_026",
+      "question": "How did Visa’s payment credential base and merchant acceptance footprint change between FY2023 and FY2025?",
+      "category": "cross_year",
+      "tickers": [
+        "V"
+      ],
+      "fiscal_years": [],
+      "recall_at_5": {
+        "dense": 0.0,
+        "hybrid": 0.0,
+        "hybrid_rerank": 0.5,
+        "filtered_hybrid": 0.0,
+        "filtered_hybrid_rerank": 0.5
+      },
+      "recall_at_10": 0.5,
+      "matched_evidence_ranks": {
+        "U2": 2
+      },
+      "evidence_availability": {
+        "U1": {
+          "matching_chunks": 1,
+          "eligible_chunks": 1
+        },
+        "U2": {
+          "matching_chunks": 1,
+          "eligible_chunks": 1
+        }
+      }
+    },
+    {
+      "question_id": "DEV_027",
+      "question": "Which generated more operating cash flow in FY2024, Johnson & Johnson or Merck, and approximately how much did each generate in billions of dollars?",
+      "category": "cross_company",
+      "tickers": [
+        "JNJ",
+        "MRK"
+      ],
+      "fiscal_years": [],
+      "recall_at_5": {
+        "dense": 0.0,
+        "hybrid": 0.0,
+        "hybrid_rerank": 0.0,
+        "filtered_hybrid": 0.0,
+        "filtered_hybrid_rerank": 0.0
+      },
+      "recall_at_10": 0.0,
+      "matched_evidence_ranks": {},
+      "evidence_availability": {
+        "U1": {
+          "matching_chunks": 0,
+          "eligible_chunks": 0
+        },
+        "U2": {
+          "matching_chunks": 1,
+          "eligible_chunks": 1
+        }
+      }
+    },
+    {
+      "question_id": "DEV_029",
+      "question": "Why did Morgan Stanley’s market risk-weighted assets rise while operational risk-weighted assets fell in FY2025?",
+      "category": "single_source_narrative",
+      "tickers": [
+        "MS"
+      ],
+      "fiscal_years": [],
+      "recall_at_5": {
+        "dense": 0.0,
+        "hybrid": 0.0,
+        "hybrid_rerank": 0.0,
+        "filtered_hybrid": 0.0,
+        "filtered_hybrid_rerank": 0.0
+      },
+      "recall_at_10": 0.0,
+      "matched_evidence_ranks": {},
+      "evidence_availability": {
+        "U1": {
+          "matching_chunks": 1,
+          "eligible_chunks": 1
+        }
+      }
+    },
+    {
+      "question_id": "DEV_037",
+      "question": "How much net cash did Pfizer generate from operating activities in FY2025?",
+      "category": "single_source_numerical",
+      "tickers": [
+        "PFE"
+      ],
+      "fiscal_years": [],
+      "recall_at_5": {
+        "dense": 0.0,
+        "hybrid": 0.0,
+        "hybrid_rerank": 0.0,
+        "filtered_hybrid": 0.0,
+        "filtered_hybrid_rerank": 0.0
+      },
+      "recall_at_10": 0.0,
+      "matched_evidence_ranks": {},
+      "evidence_availability": {
+        "U1": {
+          "matching_chunks": 0,
+          "eligible_chunks": 0
+        }
+      }
+    },
+    {
+      "question_id": "DEV_038",
+      "question": "What drove the increase in Walmart’s consolidated gross profit rate in FY2025?",
+      "category": "single_source_narrative",
+      "tickers": [
+        "WMT"
+      ],
+      "fiscal_years": [],
+      "recall_at_5": {
+        "dense": 1.0,
+        "hybrid": 1.0,
+        "hybrid_rerank": 0.0,
+        "filtered_hybrid": 1.0,
+        "filtered_hybrid_rerank": 0.0
+      },
+      "recall_at_10": 1.0,
+      "matched_evidence_ranks": {
+        "U1": 7
+      },
+      "evidence_availability": {
+        "U1": {
+          "matching_chunks": 2,
+          "eligible_chunks": 2
+        }
+      }
+    }
+  ]
+}
